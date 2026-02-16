@@ -37,3 +37,16 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# screenshots & design references
+*.jpg
+*.jpeg
+*.webp
+*.png
+!public/**/*.jpg
+!public/**/*.jpeg
+!public/**/*.webp
+!public/**/*.png
+
+# prompt files
+rigging-shop-prompt*.md
