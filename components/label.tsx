@@ -21,12 +21,12 @@ const Label = ({
         },
       )}
     >
-      <div className="flex items-center rounded-full border bg-white/70 p-1 text-xs font-semibold text-black backdrop-blur-md dark:border-neutral-800 dark:bg-black/70 dark:text-white">
-        <h3 className="mr-4 line-clamp-2 grow pl-2 leading-none tracking-tight">
+      <div className="flex w-full items-center justify-between gap-2 bg-white/90 px-3 py-2.5 text-xs font-semibold text-dark-900 backdrop-blur-md">
+        <h3 className="line-clamp-2 grow leading-tight tracking-tight">
           {title}
         </h3>
         <Price
-          className="flex-none rounded-full bg-blue-600 p-2 text-white"
+          className="flex-none bg-yellow-electric px-2.5 py-1 text-xs font-bold text-dark-900"
           amount={amount}
           currencyCode={currencyCode}
           currencyCodeClassName="hidden @[275px]/label:inline"

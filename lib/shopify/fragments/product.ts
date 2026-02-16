@@ -56,6 +56,20 @@ const productFragment = /* GraphQL */ `
     }
     tags
     updatedAt
+    metafields(identifiers: [
+      { namespace: "custom", key: "poids" },
+      { namespace: "custom", key: "cmu" },
+      { namespace: "custom", key: "materiau" },
+      { namespace: "custom", key: "certification" },
+      { namespace: "custom", key: "longueur" },
+      { namespace: "custom", key: "diametre" },
+      { namespace: "custom", key: "reference_fabricant" }
+    ]) {
+      namespace
+      key
+      value
+      type
+    }
   }
   ${imageFragment}
   ${seoFragment}

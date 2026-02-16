@@ -71,6 +71,7 @@ export type Page = {
 export type Product = Omit<ShopifyProduct, "variants" | "images"> & {
   variants: ProductVariant[];
   images: Image[];
+  metafields: Metafield[];
 };
 
 export type ProductOption = {
@@ -88,6 +89,27 @@ export type ProductVariant = {
     value: string;
   }[];
   price: Money;
+};
+
+export type Metafield = {
+  namespace: string;
+  key: string;
+  value: string;
+  type: string;
+};
+
+export type Article = {
+  id: string;
+  title: string;
+  handle: string;
+  content: string;
+  contentHtml: string;
+  excerpt: string;
+  excerptHtml: string;
+  image?: Image;
+  seo: SEO;
+  publishedAt: string;
+  updatedAt: string;
 };
 
 export type SEO = {
@@ -111,6 +133,7 @@ export type ShopifyCollection = {
   handle: string;
   title: string;
   description: string;
+  image?: Image;
   seo: SEO;
   updatedAt: string;
 };
@@ -133,6 +156,7 @@ export type ShopifyProduct = {
   seo: SEO;
   tags: string[];
   updatedAt: string;
+  metafields: (Metafield | null)[];
 };
 
 export type ShopifyCartOperation = {
@@ -268,5 +292,43 @@ export type ShopifyProductsOperation = {
     query?: string;
     reverse?: boolean;
     sortKey?: string;
+  };
+};
+
+export type ShopifyArticle = {
+  id: string;
+  title: string;
+  handle: string;
+  content: string;
+  contentHtml: string;
+  excerpt: string;
+  excerptHtml: string;
+  image?: Image;
+  seo: SEO;
+  publishedAt: string;
+  updatedAt: string;
+};
+
+export type ShopifyBlogArticlesOperation = {
+  data: {
+    blog: {
+      articles: Connection<ShopifyArticle>;
+    };
+  };
+  variables: {
+    handle: string;
+    first?: number;
+  };
+};
+
+export type ShopifyBlogArticleOperation = {
+  data: {
+    blog: {
+      articleByHandle: ShopifyArticle;
+    };
+  };
+  variables: {
+    blogHandle: string;
+    articleHandle: string;
   };
 };

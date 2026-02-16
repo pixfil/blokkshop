@@ -1,10 +1,15 @@
-import { Carousel } from "components/carousel";
-import { ThreeItemGrid } from "components/grid/three-items";
 import Footer from "components/layout/footer";
+import { HeroSlider } from "components/home/hero-slider";
+import { CategoriesGrid } from "components/home/categories-grid";
+import { FeaturedProducts } from "components/home/featured-products";
+import { MarqueeTicker } from "components/home/marquee-ticker";
+import { StorySection } from "components/home/story-section";
+import { FullwidthBanner } from "components/home/fullwidth-banner";
+import { Suspense } from "react";
 
 export const metadata = {
   description:
-    "High-performance ecommerce store built with Next.js, Vercel, and Shopify.",
+    "Matériel de rigging professionnel pour le spectacle et l'événementiel. Élingues, manilles, moteurs de levage et accessoires certifiés.",
   openGraph: {
     type: "website",
   },
@@ -13,8 +18,16 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
-      <ThreeItemGrid />
-      <Carousel />
+      <HeroSlider />
+      <Suspense>
+        <CategoriesGrid />
+      </Suspense>
+      <MarqueeTicker />
+      <Suspense>
+        <FeaturedProducts />
+      </Suspense>
+      <StorySection />
+      <FullwidthBanner />
       <Footer />
     </>
   );

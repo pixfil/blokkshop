@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import LogoIcon from "./icons/logo";
 import { join } from "path";
 import { readFile } from "fs/promises";
 
@@ -22,11 +21,14 @@ export default async function OpengraphImage(
 
   return new ImageResponse(
     (
-      <div tw="flex h-full w-full flex-col items-center justify-center bg-black">
-        <div tw="flex flex-none items-center justify-center border border-neutral-700 h-[160px] w-[160px] rounded-3xl">
-          <LogoIcon width="64" height="58" fill="white" />
+      <div tw="flex h-full w-full flex-col items-center justify-center bg-[#1A1A1A]">
+        <div tw="flex items-center mb-8">
+          <span tw="text-6xl font-bold text-white">RIGGING</span>
+          <span tw="text-6xl font-bold text-[#FDE905]">SHOP</span>
         </div>
-        <p tw="mt-12 text-6xl font-bold text-white">{title}</p>
+        {title ? (
+          <p tw="text-3xl text-gray-300">{title}</p>
+        ) : null}
       </div>
     ),
     {

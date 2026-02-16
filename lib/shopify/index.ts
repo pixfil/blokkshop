@@ -32,6 +32,10 @@ import {
   getProductsQuery,
 } from "./queries/product";
 import {
+  getBlogArticlesQuery,
+  getBlogArticleQuery,
+} from "./queries/blog";
+import {
   Cart,
   Collection,
   Connection,
@@ -56,6 +60,9 @@ import {
   ShopifyProductsOperation,
   ShopifyRemoveFromCartOperation,
   ShopifyUpdateCartOperation,
+  Article,
+  ShopifyBlogArticlesOperation,
+  ShopifyBlogArticleOperation,
 } from "./types";
 
 const domain = process.env.SHOPIFY_STORE_DOMAIN
@@ -98,6 +105,7 @@ export async function shopifyFetch<T>({
     const body = await result.json();
 
     if (body.errors) {
+      console.error("Shopify API error:", JSON.stringify(body.errors[0], null, 2));
       throw body.errors[0];
     }
 
@@ -192,12 +200,15 @@ const reshapeProduct = (
     return undefined;
   }
 
-  const { images, variants, ...rest } = product;
+  const { images, variants, metafields, ...rest } = product;
 
   return {
     ...rest,
     images: reshapeImages(images, product.title),
     variants: removeEdgesAndNodes(variants),
+    metafields: (metafields || []).filter(
+      (mf): mf is NonNullable<typeof mf> => mf !== null,
+    ),
   };
 };
 
@@ -376,11 +387,11 @@ export async function getCollections(): Promise<Collection[]> {
   const collections = [
     {
       handle: "",
-      title: "All",
-      description: "All products",
+      title: "Tous",
+      description: "Tous les produits",
       seo: {
-        title: "All",
-        description: "All products",
+        title: "Tous",
+        description: "Tous les produits",
       },
       path: "/search",
       updatedAt: new Date().toISOString(),
@@ -402,6 +413,24 @@ export async function getMenu(handle: string): Promise<Menu[]> {
 
   if (!endpoint) {
     console.log(`Skipping getMenu for '${handle}' - Shopify not configured`);
+    // Fallback menus for development without Shopify
+    if (handle === "next-js-frontend-header-menu") {
+      return [
+        { title: "Catalogue", path: "/search" },
+        { title: "À propos", path: "/about" },
+        { title: "Blog", path: "/blog" },
+        { title: "Contact", path: "/contact" },
+      ];
+    }
+    if (handle === "next-js-frontend-footer-menu") {
+      return [
+        { title: "Catalogue", path: "/search" },
+        { title: "À propos", path: "/about" },
+        { title: "Blog", path: "/blog" },
+        { title: "Mentions légales", path: "/legal/mentions-legales" },
+        { title: "CGV", path: "/legal/cgv" },
+      ];
+    }
     return [];
   }
 
@@ -500,6 +529,47 @@ export async function getProducts({
   });
 
   return reshapeProducts(removeEdgesAndNodes(res.body.data.products));
+}
+
+export async function getBlogArticles(
+  blogHandle: string = "news",
+): Promise<Article[]> {
+  "use cache";
+  cacheLife("days");
+
+  if (!endpoint) {
+    return [];
+  }
+
+  const res = await shopifyFetch<ShopifyBlogArticlesOperation>({
+    query: getBlogArticlesQuery,
+    variables: { handle: blogHandle },
+  });
+
+  if (!res.body.data.blog) {
+    return [];
+  }
+
+  return removeEdgesAndNodes(res.body.data.blog.articles);
+}
+
+export async function getBlogArticle(
+  articleHandle: string,
+  blogHandle: string = "news",
+): Promise<Article | undefined> {
+  "use cache";
+  cacheLife("days");
+
+  if (!endpoint) {
+    return undefined;
+  }
+
+  const res = await shopifyFetch<ShopifyBlogArticleOperation>({
+    query: getBlogArticleQuery,
+    variables: { blogHandle, articleHandle },
+  });
+
+  return res.body.data.blog?.articleByHandle;
 }
 
 // This is called from `app/api/revalidate.ts` so providers can control revalidation logic.

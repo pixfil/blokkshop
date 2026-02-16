@@ -1,4 +1,4 @@
-import { getCollections, getPages, getProducts } from "lib/shopify";
+import { getBlogArticles, getCollections, getPages, getProducts } from "lib/shopify";
 import { baseUrl, validateEnvironmentVariables } from "lib/utils";
 import { MetadataRoute } from "next";
 
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   validateEnvironmentVariables();
 
-  const routesMap = [""].map((route) => ({
+  const routesMap = ["", "/about", "/contact", "/blog", "/livraison", "/faq", "/certifications", "/legal/mentions-legales", "/legal/cgv", "/legal/politique-confidentialite"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
   }));
@@ -38,11 +38,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  const blogPromise = getBlogArticles().then((articles) =>
+    articles.map((article) => ({
+      url: `${baseUrl}/blog/${article.handle}`,
+      lastModified: article.updatedAt,
+    })),
+  ).catch(() => []);
+
   let fetchedRoutes: Route[] = [];
 
   try {
     fetchedRoutes = (
-      await Promise.all([collectionsPromise, productsPromise, pagesPromise])
+      await Promise.all([collectionsPromise, productsPromise, pagesPromise, blogPromise])
     ).flat();
   } catch (error) {
     throw JSON.stringify(error, null, 2);
