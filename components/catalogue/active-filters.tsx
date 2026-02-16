@@ -3,6 +3,7 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createUrl } from "lib/utils";
+import { useFilterTransition } from "./filter-transition-context";
 
 const LABEL_FR: Record<string, string> = {
   availability: "Disponibilité",
@@ -27,6 +28,7 @@ export function ActiveFilters() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { startTransition } = useFilterTransition();
 
   // Collect active filters (skip sort & q which are not "filters" per se)
   const filters: { key: string; value: string; label: string; displayValue: string }[] = [];
@@ -72,7 +74,7 @@ export function ActiveFilters() {
       }
     }
 
-    router.replace(createUrl(pathname, newParams));
+    startTransition(() => router.replace(createUrl(pathname, newParams)));
   }
 
   function clearAll() {
@@ -82,7 +84,7 @@ export function ActiveFilters() {
     const q = searchParams.get("q");
     if (sort) newParams.set("sort", sort);
     if (q) newParams.set("q", q);
-    router.replace(createUrl(pathname, newParams));
+    startTransition(() => router.replace(createUrl(pathname, newParams)));
   }
 
   return (

@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createUrl } from "lib/utils";
+import { useFilterTransition } from "./filter-transition-context";
 
 type OptionGroup = {
   name: string;
@@ -71,6 +72,7 @@ export function OptionFilters({ options }: { options: OptionGroup[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { startTransition } = useFilterTransition();
 
   if (options.length === 0) return null;
 
@@ -93,7 +95,7 @@ export function OptionFilters({ options }: { options: OptionGroup[] }) {
       newParams.delete(optionName);
     }
 
-    router.replace(createUrl(pathname, newParams));
+    startTransition(() => router.replace(createUrl(pathname, newParams)));
   }
 
   return (

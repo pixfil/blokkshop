@@ -2,6 +2,7 @@ import { GridTileImage } from "components/grid/tile";
 import { Breadcrumbs } from "components/layout/breadcrumbs";
 import Footer from "components/layout/footer";
 import { BackButton } from "components/product/back-button";
+import { DragScrollList } from "components/product/drag-scroll-list";
 import { Gallery } from "components/product/gallery";
 import { ProductDescription } from "components/product/product-description";
 import { HIDDEN_PRODUCT_TAG } from "lib/constants";
@@ -128,7 +129,7 @@ async function RelatedProducts({ id }: { id: string }) {
   return (
     <div className="py-8">
       <h2 className="mb-4 text-2xl font-bold">Produits complementaires</h2>
-      <ul className="flex w-full gap-4 overflow-x-auto pt-1">
+      <DragScrollList>
         {relatedProducts.map((product) => (
           <li
             key={product.handle}
@@ -153,7 +154,7 @@ async function RelatedProducts({ id }: { id: string }) {
             </Link>
           </li>
         ))}
-      </ul>
+      </DragScrollList>
     </div>
   );
 }

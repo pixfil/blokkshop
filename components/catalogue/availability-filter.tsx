@@ -3,11 +3,13 @@
 import clsx from "clsx";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { createUrl } from "lib/utils";
+import { useFilterTransition } from "./filter-transition-context";
 
 export function AvailabilityFilter() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { startTransition } = useFilterTransition();
   const inStockOnly = searchParams.get("availability") === "in-stock";
 
   function toggle(value: "all" | "in-stock") {
@@ -17,7 +19,7 @@ export function AvailabilityFilter() {
     } else {
       newParams.delete("availability");
     }
-    router.replace(createUrl(pathname, newParams));
+    startTransition(() => router.replace(createUrl(pathname, newParams)));
   }
 
   return (
