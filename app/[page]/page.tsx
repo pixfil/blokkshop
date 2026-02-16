@@ -32,7 +32,7 @@ export default async function Page(props: {
   if (!page) return notFound();
 
   return (
-    <>
+    <div className="mx-auto max-w-4xl px-4 pt-6">
       <h1 className="mb-8 text-5xl font-bold">{page.title}</h1>
       <Prose className="mb-8" html={page.body} />
       <p className="text-sm italic">
@@ -45,6 +45,6 @@ export default async function Page(props: {
           },
         ).format(new Date(page.updatedAt))}.`}
       </p>
-    </>
+    </div>
   );
 }

@@ -5,28 +5,25 @@ import { useCallback, useEffect, useState } from "react";
 
 const slides = [
   {
-    image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80",
+    image: "/images/hero/fond-rigging-01.jpg",
     subtitle: "Équipement professionnel certifié",
     title: "RIGGING",
     description: "Élingues, manilles et accessoires certifiés.",
-    cta: { label: "Voir le catalogue", href: "/search" },
+    cta: { label: "Voir le catalogue", href: "/catalogue" },
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80",
+    image: "/images/hero/fond-rigging-02.jpg",
     subtitle: "Levage et manutention",
     title: "LEVAGE",
     description: "Moteurs, palans et solutions de levage professionnel.",
-    cta: { label: "Découvrir", href: "/search" },
+    cta: { label: "Découvrir", href: "/catalogue" },
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1920&q=80",
+    image: "/images/hero/fond-rigging-03.jpg",
     subtitle: "Spectacle et événementiel",
     title: "SCÈNE",
     description: "Tout le matériel pour vos structures et installations.",
-    cta: { label: "Explorer", href: "/search" },
+    cta: { label: "Explorer", href: "/catalogue" },
   },
 ];
 

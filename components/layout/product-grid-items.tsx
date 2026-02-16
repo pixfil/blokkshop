@@ -1,3 +1,4 @@
+import { ProductBadges } from "components/catalogue/product-badges";
 import Grid from "components/grid";
 import { GridTileImage } from "components/grid/tile";
 import { Product } from "lib/shopify/types";
@@ -17,6 +18,7 @@ export default function ProductGridItems({
             href={`/product/${product.handle}`}
             prefetch={true}
           >
+            <ProductBadges product={product} />
             <GridTileImage
               alt={product.title}
               label={{
@@ -25,6 +27,7 @@ export default function ProductGridItems({
                 currencyCode: product.priceRange.maxVariantPrice.currencyCode,
               }}
               src={product.featuredImage?.url}
+              hoverSrc={product.images.length > 1 ? product.images[1]?.url : undefined}
               fill
               sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             />

@@ -62,7 +62,7 @@ export default async function RootLayout({
           </Suspense>
           <main>
             {children}
-            <Toaster closeButton />
+            <Toaster position="top-right" closeButton={false} />
           </main>
         </CartProvider>
       </body>

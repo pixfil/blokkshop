@@ -1,11 +1,13 @@
 "use client";
 
-import { PlusIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, PlusIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { addItem } from "components/cart/actions";
+import { showCartToast } from "components/cart/cart-toast";
 import { Product, ProductVariant } from "lib/shopify/types";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useCart } from "./cart-context";
 
 function SubmitButton({
@@ -15,9 +17,10 @@ function SubmitButton({
   availableForSale: boolean;
   selectedVariantId: string | undefined;
 }) {
+  const { pending } = useFormStatus();
   const buttonClasses =
-    "relative flex w-full items-center justify-center rounded bg-yellow-electric p-4 tracking-wide text-dark-900";
-  const disabledClasses = "cursor-not-allowed opacity-60 hover:opacity-60";
+    "group relative flex w-full items-center justify-center rounded bg-yellow-electric p-4 font-medium tracking-wide text-dark-900 transition-all";
+  const disabledClasses = "cursor-not-allowed opacity-60";
 
   if (!availableForSale) {
     return (
@@ -30,7 +33,7 @@ function SubmitButton({
   if (!selectedVariantId) {
     return (
       <button
-        aria-label="Please select an option"
+        aria-label="Veuillez sélectionner une option"
         disabled
         className={clsx(buttonClasses, disabledClasses)}
       >
@@ -44,15 +47,15 @@ function SubmitButton({
 
   return (
     <button
-      aria-label="Add to cart"
-      className={clsx(buttonClasses, {
-        "hover:opacity-90": true,
-      })}
+      aria-label="Ajouter au panier"
+      disabled={pending}
+      className={clsx(buttonClasses, "cursor-pointer hover:brightness-105 disabled:opacity-80")}
     >
       <div className="absolute left-0 ml-4">
         <PlusIcon className="h-5" />
       </div>
-      Add To Cart
+      Ajouter au panier
+      <ArrowRightIcon className="ml-2 h-4 w-4 translate-x-0 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
     </button>
   );
 }
@@ -80,6 +83,7 @@ export function AddToCart({ product }: { product: Product }) {
       action={async () => {
         addCartItem(finalVariant, product);
         addItemAction();
+        showCartToast(product.title);
       }}
     >
       <SubmitButton

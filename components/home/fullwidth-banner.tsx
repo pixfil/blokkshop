@@ -24,7 +24,7 @@ export function FullwidthBanner() {
           contrôles qualité rigoureux.
         </p>
         <Link
-          href="/search"
+          href="/catalogue"
           className="mt-4 inline-block border-b border-white pb-0.5 text-sm font-medium text-white transition-colors hover:border-yellow-electric hover:text-yellow-electric"
         >
           Découvrir les produits

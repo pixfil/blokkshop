@@ -1,6 +1,7 @@
 import { GridTileImage } from "components/grid/tile";
 import { Breadcrumbs } from "components/layout/breadcrumbs";
 import Footer from "components/layout/footer";
+import { BackButton } from "components/product/back-button";
 import { Gallery } from "components/product/gallery";
 import { ProductDescription } from "components/product/product-description";
 import { HIDDEN_PRODUCT_TAG } from "lib/constants";
@@ -81,14 +82,15 @@ export default async function ProductPage(props: {
           __html: JSON.stringify(productJsonLd),
         }}
       />
+      <div className="mx-auto max-w-(--breakpoint-2xl) px-4 pt-6">
+      <BackButton />
       <Breadcrumbs
         items={[
           { label: "Accueil", href: "/" },
-          { label: "Produits", href: "/search" },
+          { label: "Produits", href: "/catalogue" },
           { label: product.title },
         ]}
       />
-      <div className="mx-auto max-w-(--breakpoint-2xl) px-4">
         <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8">
           <div className="h-full w-full basis-full lg:basis-4/6">
             <Suspense

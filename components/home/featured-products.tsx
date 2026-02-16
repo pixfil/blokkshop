@@ -23,7 +23,7 @@ export async function FeaturedProducts() {
             Produits vedettes
           </h2>
           <a
-            href="/search"
+            href="/catalogue"
             className="mt-2 inline-block text-sm text-dark-500 transition-colors hover:text-dark-900"
           >
             Voir tout

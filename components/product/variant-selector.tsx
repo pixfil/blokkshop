@@ -4,6 +4,17 @@ import clsx from "clsx";
 import { ProductOption, ProductVariant } from "lib/shopify/types";
 import { useRouter, useSearchParams } from "next/navigation";
 
+const OPTION_NAME_FR: Record<string, string> = {
+  Color: "Couleur",
+  Colour: "Couleur",
+  Size: "Taille",
+  Material: "Matériau",
+  Length: "Longueur",
+  Weight: "Poids",
+  Style: "Style",
+  Title: "Titre",
+};
+
 type Combination = {
   id: string;
   availableForSale: boolean;
@@ -48,7 +59,7 @@ export function VariantSelector({
   return options.map((option) => (
     <form key={option.id}>
       <dl className="mb-8">
-        <dt className="mb-4 text-sm uppercase tracking-wide">{option.name}</dt>
+        <dt className="mb-4 text-sm uppercase tracking-wide">{OPTION_NAME_FR[option.name] || option.name}</dt>
         <dd className="flex flex-wrap gap-3">
           {option.values.map((value) => {
             const optionNameLowerCase = option.name.toLowerCase();
@@ -85,10 +96,10 @@ export function VariantSelector({
                 disabled={!isAvailableForSale}
                 title={`${option.name} ${value}${!isAvailableForSale ? " (Rupture de stock)" : ""}`}
                 className={clsx(
-                  "flex min-w-[48px] items-center justify-center rounded border bg-neutral-100 px-2 py-1 text-sm",
+                  "flex min-w-[48px] cursor-pointer items-center justify-center rounded border px-2 py-1 text-sm",
                   {
-                    "cursor-default ring-2 ring-yellow-electric": isActive,
-                    "ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-yellow-electric":
+                    "cursor-default border-yellow-electric bg-yellow-electric font-bold text-dark-900": isActive,
+                    "bg-neutral-100 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-yellow-electric":
                       !isActive && isAvailableForSale,
                     "relative z-10 cursor-not-allowed overflow-hidden bg-neutral-100 text-neutral-500 ring-1 ring-neutral-300 before:absolute before:inset-x-0 before:-z-10 before:h-px before:-rotate-45 before:bg-neutral-300 before:transition-transform":
                       !isAvailableForSale,

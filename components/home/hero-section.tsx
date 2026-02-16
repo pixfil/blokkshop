@@ -32,7 +32,7 @@ export function HeroSection() {
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
-              href="/search"
+              href="/catalogue"
               className="inline-flex items-center bg-yellow-electric px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-yellow-hover"
             >
               Découvrir le catalogue

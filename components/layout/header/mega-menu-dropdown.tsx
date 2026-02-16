@@ -3,6 +3,27 @@
 import { Collection } from "lib/shopify/types";
 import Link from "next/link";
 
+const PLACEHOLDER_CATEGORIES = [
+  {
+    title: "Rigging",
+    handle: "rigging",
+    path: "/catalogue",
+    img: "/images/hero/fond-rigging-01.jpg",
+  },
+  {
+    title: "Levage",
+    handle: "levage",
+    path: "/catalogue",
+    img: "/images/hero/fond-rigging-02.jpg",
+  },
+  {
+    title: "Scène",
+    handle: "scene",
+    path: "/catalogue",
+    img: "/images/hero/fond-rigging-03.jpg",
+  },
+];
+
 export function MegaMenuDropdown({
   collections,
   isVisible,
@@ -16,6 +37,17 @@ export function MegaMenuDropdown({
 }) {
   // Filter out the "Tous" / "All" collection
   const filtered = collections.filter((c) => c.handle !== "");
+
+  // Pick 3 featured categories: real collections if available, otherwise placeholders
+  const featured =
+    filtered.length >= 3
+      ? filtered.slice(0, 3).map((c) => ({
+          title: c.title,
+          handle: c.handle,
+          path: c.path,
+          img: c.image?.url || "/images/hero/fond-rigging-01.jpg",
+        }))
+      : PLACEHOLDER_CATEGORIES;
 
   if (!isVisible) return null;
 
@@ -53,7 +85,7 @@ export function MegaMenuDropdown({
                   <>
                     <li>
                       <Link
-                        href="/search"
+                        href="/catalogue"
                         className="text-sm text-dark-600 transition-colors hover:text-dark-900 hover:underline"
                       >
                         Tous les produits
@@ -61,7 +93,7 @@ export function MegaMenuDropdown({
                     </li>
                     <li>
                       <Link
-                        href="/search"
+                        href="/catalogue"
                         className="text-sm text-dark-600 transition-colors hover:text-dark-900 hover:underline"
                       >
                         Nouveautés
@@ -71,20 +103,33 @@ export function MegaMenuDropdown({
                 )}
               </ul>
               <Link
-                href="/search"
+                href="/catalogue"
                 className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-dark-900 underline underline-offset-4 hover:text-yellow-electric"
               >
                 Voir tout le catalogue &rarr;
               </Link>
             </div>
 
-            {/* Right: 3 placeholder images */}
+            {/* Right: 3 featured category cards with images */}
             <div className="hidden gap-4 lg:flex">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="aspect-[4/3] w-40 rounded bg-dark-100"
-                />
+              {featured.map((cat) => (
+                <Link
+                  key={cat.handle}
+                  href={cat.path}
+                  prefetch={true}
+                  className="group relative w-40 overflow-hidden rounded"
+                >
+                  <div className="aspect-[3/4] w-full">
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
+                      style={{ backgroundImage: `url('${cat.img}')` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-dark-900/20 to-transparent" />
+                  </div>
+                  <span className="absolute bottom-3 left-3 right-3 font-heading text-xs font-bold uppercase tracking-wider text-white group-hover:text-yellow-electric transition-colors">
+                    {cat.title}
+                  </span>
+                </Link>
               ))}
             </div>
           </div>

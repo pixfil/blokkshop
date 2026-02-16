@@ -3,9 +3,10 @@
 import clsx from "clsx";
 import { Dialog, Transition } from "@headlessui/react";
 import { ShoppingCartIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import LoadingDots from "components/loading-dots";
+import { CartRecommendations } from "components/cart/cart-recommendations";
 import Price from "components/price";
 import { DEFAULT_OPTION } from "lib/constants";
+import type { Product } from "lib/shopify/types";
 import { createUrl } from "lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,12 +22,20 @@ type MerchandiseSearchParams = {
   [key: string]: string;
 };
 
-export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
+export default function CartModal({
+  isSolid = true,
+  products = [],
+}: {
+  isSolid?: boolean;
+  products?: Product[];
+}) {
   const { cart, updateCartItem } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const quantityRef = useRef(cart?.totalQuantity);
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
+
+  const hasItems = cart && cart.lines.length > 0;
 
   useEffect(() => {
     if (!cart) {
@@ -35,21 +44,14 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
   }, [cart]);
 
   useEffect(() => {
-    if (
-      cart?.totalQuantity &&
-      cart?.totalQuantity !== quantityRef.current &&
-      cart?.totalQuantity > 0
-    ) {
-      if (!isOpen) {
-        setIsOpen(true);
-      }
-      quantityRef.current = cart?.totalQuantity;
+    if (cart?.totalQuantity) {
+      quantityRef.current = cart.totalQuantity;
     }
-  }, [isOpen, cart?.totalQuantity, quantityRef]);
+  }, [cart?.totalQuantity]);
 
   return (
     <>
-      <button aria-label="Open cart" onClick={openCart}>
+      <button aria-label="Ouvrir le panier" className="cursor-pointer" onClick={openCart}>
         <OpenCart quantity={cart?.totalQuantity} isSolid={isSolid} />
       </button>
       <Transition show={isOpen}>
@@ -74,24 +76,62 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
             leaveFrom="translate-x-0"
             leaveTo="translate-x-full"
           >
-            <Dialog.Panel className="fixed bottom-0 right-0 top-0 flex h-full w-full flex-col border-l border-neutral-200 bg-white/80 p-6 text-black backdrop-blur-xl md:w-[390px]">
+            <Dialog.Panel
+              className={clsx(
+                "fixed bottom-0 right-0 top-0 z-10 flex h-full w-full flex-col border-l py-6 pl-6 pr-8 md:w-[520px]",
+                hasItems
+                  ? "border-neutral-200 bg-white text-dark-900"
+                  : "border-dark-900/10 bg-yellow-electric text-dark-900",
+              )}
+            >
+
+              {/* Header */}
               <div className="flex items-center justify-between">
-                <p className="text-lg font-semibold">Mon panier</p>
-                <button aria-label="Close cart" onClick={closeCart}>
-                  <CloseCart />
+                <p className="text-lg font-bold uppercase tracking-wide">
+                  Votre panier{" "}
+                  {hasItems && (
+                    <span className="text-base font-normal">({cart.totalQuantity})</span>
+                  )}
+                </p>
+                <button
+                  aria-label="Fermer le panier"
+                  onClick={closeCart}
+                  className="cursor-pointer p-1 text-dark-900/60 transition-colors hover:text-dark-900"
+                >
+                  <XMarkIcon className="h-6 w-6" />
                 </button>
               </div>
 
-              {!cart || cart.lines.length === 0 ? (
-                <div className="mt-20 flex w-full flex-col items-center justify-center overflow-hidden">
-                  <ShoppingCartIcon className="h-16" />
+              {/* Empty state */}
+              {!hasItems ? (
+                <div className="flex h-full flex-col items-center justify-center overflow-hidden">
+                  <ShoppingCartIcon className="h-16 text-dark-900" />
                   <p className="mt-6 text-center text-2xl font-bold">
                     Votre panier est vide.
                   </p>
+                  <p className="mt-2 text-center text-sm text-dark-900/60">
+                    Découvrez notre sélection de matériel professionnel.
+                  </p>
+                  <Link
+                    href="/catalogue"
+                    onClick={closeCart}
+                    className="mt-8 block w-full rounded bg-white px-8 py-4 text-center text-sm font-bold uppercase tracking-wide text-dark-900 shadow-sm transition-all hover:shadow-md"
+                  >
+                    Faire mon shopping
+                  </Link>
+                  <Link
+                    href="/about"
+                    onClick={closeCart}
+                    className="mt-4 text-sm text-dark-900/60 underline underline-offset-4 transition-colors hover:text-dark-900"
+                  >
+                    À propos de Rigging Shop
+                  </Link>
                 </div>
               ) : (
-                <div className="flex h-full flex-col justify-between overflow-hidden p-1">
-                  <ul className="grow overflow-auto py-4">
+                /* Filled state */
+                <div className="flex h-full flex-col overflow-hidden">
+                  {/* Cart items — scrollable */}
+                  <ul className="grow overflow-auto py-4 pr-2">
                     {cart.lines
                       .sort((a, b) =>
                         a.merchandise.product.title.localeCompare(
@@ -119,7 +159,7 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
                         return (
                           <li
                             key={i}
-                            className="flex w-full flex-col border-b border-neutral-300"
+                            className="flex w-full flex-col border-b border-neutral-200"
                           >
                             <div className="relative flex w-full flex-row justify-between px-1 py-4">
                               <div className="absolute z-40 -ml-1 -mt-2">
@@ -129,7 +169,7 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
                                 />
                               </div>
                               <div className="flex flex-row">
-                                <div className="relative h-16 w-16 overflow-hidden rounded-md border border-neutral-300 bg-neutral-300">
+                                <div className="relative h-16 w-16 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50">
                                   <Image
                                     className="h-full w-full object-cover"
                                     width={64}
@@ -147,10 +187,10 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
                                 <Link
                                   href={merchandiseUrl}
                                   onClick={closeCart}
-                                  className="z-30 ml-2 flex flex-row space-x-4"
+                                  className="z-30 ml-3 flex flex-row space-x-4"
                                 >
                                   <div className="flex flex-1 flex-col text-base">
-                                    <span className="leading-tight">
+                                    <span className="font-medium leading-tight">
                                       {item.merchandise.product.title}
                                     </span>
                                     {item.merchandise.title !==
@@ -164,7 +204,7 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
                               </div>
                               <div className="flex h-16 flex-col justify-between">
                                 <Price
-                                  className="flex justify-end space-y-2 text-right text-sm"
+                                  className="flex justify-end space-y-2 text-right text-sm font-semibold"
                                   amount={item.cost.totalAmount.amount}
                                   currencyCode={
                                     item.cost.totalAmount.currencyCode
@@ -192,33 +232,34 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
                           </li>
                         );
                       })}
-                  </ul>
-                  <div className="py-4 text-sm text-neutral-500">
-                    <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1">
-                      <p>Taxes</p>
 
-                      <Price
-                        className="text-right text-base text-black"
-                        amount={cart.cost.totalTaxAmount.amount}
-                        currencyCode={cart.cost.totalTaxAmount.currencyCode}
+                    {/* Recommendations */}
+                    {products.length > 0 && (
+                      <CartRecommendations
+                        products={products}
+                        cart={cart}
+                        onNavigate={closeCart}
                       />
-                    </div>
-                    <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 pt-1">
-                      <p>Livraison</p>
-                      <p className="text-right">Calculée au paiement</p>
-                    </div>
-                    <div className="mb-3 flex items-center justify-between border-b border-neutral-200 pb-1 pt-1">
-                      <p>Total</p>
+                    )}
+                  </ul>
+
+                  {/* Footer — fixed at bottom */}
+                  <div className="shrink-0 border-t border-neutral-200 pt-4">
+                    <div className="mb-1 flex items-center justify-between">
+                      <p className="text-base font-bold uppercase">Sous-total :</p>
                       <Price
-                        className="text-right text-base text-black"
+                        className="text-base font-bold"
                         amount={cart.cost.totalAmount.amount}
                         currencyCode={cart.cost.totalAmount.currencyCode}
                       />
                     </div>
+                    <p className="mb-4 text-xs text-neutral-500">
+                      Taxe incluse, frais de livraison calculés au paiement.
+                    </p>
+                    <form action={redirectToCheckout}>
+                      <CheckoutButton />
+                    </form>
                   </div>
-                  <form action={redirectToCheckout}>
-                    <CheckoutButton />
-                  </form>
                 </div>
               )}
             </Dialog.Panel>
@@ -229,29 +270,21 @@ export default function CartModal({ isSolid = true }: { isSolid?: boolean }) {
   );
 }
 
-function CloseCart({ className }: { className?: string }) {
-  return (
-    <div className="relative flex h-11 w-11 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors">
-      <XMarkIcon
-        className={clsx(
-          "h-6 transition-all ease-in-out hover:scale-110",
-          className,
-        )}
-      />
-    </div>
-  );
-}
-
 function CheckoutButton() {
   const { pending } = useFormStatus();
 
   return (
     <button
-      className="block w-full rounded bg-yellow-electric p-3 text-center text-sm font-medium text-dark-900 opacity-90 hover:opacity-100"
+      className="block w-full cursor-pointer rounded bg-dark-900 p-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-90 disabled:cursor-wait"
       type="submit"
       disabled={pending}
     >
-      {pending ? <LoadingDots className="bg-dark-900" /> : "Passer commande"}
+      {pending ? (
+        <svg className="h-5 w-5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+        </svg>
+      ) : "Paiement"}
     </button>
   );
 }

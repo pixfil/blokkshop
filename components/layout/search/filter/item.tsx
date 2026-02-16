@@ -17,14 +17,14 @@ function PathFilterItem({ item }: { item: PathFilterItem }) {
   newParams.delete("q");
 
   return (
-    <li className="mt-2 flex text-black" key={item.title}>
+    <li className="mt-2 flex" key={item.title}>
       <DynamicTag
         href={createUrl(item.path, newParams)}
         className={clsx(
-          "w-full text-sm underline-offset-4 hover:underline",
-          {
-            "underline underline-offset-4": active,
-          },
+          "w-full cursor-pointer rounded px-3 py-1.5 text-sm transition-colors",
+          active
+            ? "bg-yellow-electric font-bold text-dark-900"
+            : "text-black hover:bg-yellow-electric/20",
         )}
       >
         {item.title}
@@ -37,27 +37,30 @@ function SortFilterItem({ item }: { item: SortFilterItem }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const active = searchParams.get("sort") === item.slug;
-  const q = searchParams.get("q");
-  const href = createUrl(
-    pathname,
-    new URLSearchParams({
-      ...(q && { q }),
-      ...(item.slug && item.slug.length && { sort: item.slug }),
-    }),
-  );
+  // Preserve all existing params (filters, availability, etc.) when changing sort
+  const newParams = new URLSearchParams(searchParams.toString());
+  if (item.slug && item.slug.length) {
+    newParams.set("sort", item.slug);
+  } else {
+    newParams.delete("sort");
+  }
+  const href = createUrl(pathname, newParams);
   const DynamicTag = active ? "p" : Link;
 
   return (
     <li
-      className="mt-2 flex text-sm text-black"
+      className="mt-2 flex text-sm"
       key={item.title}
     >
       <DynamicTag
         prefetch={!active ? false : undefined}
         href={href}
-        className={clsx("w-full hover:underline hover:underline-offset-4", {
-          "underline underline-offset-4": active,
-        })}
+        className={clsx(
+          "w-full cursor-pointer rounded px-3 py-1.5 transition-colors",
+          active
+            ? "bg-yellow-electric font-bold text-dark-900"
+            : "text-black hover:bg-yellow-electric/20",
+        )}
       >
         {item.title}
       </DynamicTag>

@@ -83,7 +83,7 @@ export default function MobileMenu({
 
                 <div className="mb-4 w-full">
                   <Form
-                    action="/search"
+                    action="/catalogue"
                     onSubmit={closeMobileMenu}
                     className="relative w-full"
                   >

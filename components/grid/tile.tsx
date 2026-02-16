@@ -6,10 +6,12 @@ export function GridTileImage({
   isInteractive = true,
   active,
   label,
+  hoverSrc,
   ...props
 }: {
   isInteractive?: boolean;
   active?: boolean;
+  hoverSrc?: string;
   label?: {
     title: string;
     amount: string;
@@ -29,13 +31,26 @@ export function GridTileImage({
       )}
     >
       {props.src ? (
-        <Image
-          className={clsx("relative h-full w-full object-contain", {
-            "transition duration-500 ease-out group-hover:scale-110":
-              isInteractive,
-          })}
-          {...props}
-        />
+        <>
+          <Image
+            className={clsx("relative h-full w-full object-contain", {
+              "transition duration-500 ease-out group-hover:scale-110":
+                isInteractive && !hoverSrc,
+              "transition duration-300 ease-out group-hover:opacity-0":
+                hoverSrc,
+            })}
+            {...props}
+          />
+          {hoverSrc && (
+            <Image
+              className="absolute inset-0 h-full w-full object-contain opacity-0 transition duration-300 ease-out group-hover:opacity-100"
+              src={hoverSrc}
+              alt={typeof props.alt === "string" ? props.alt : ""}
+              fill
+              sizes={typeof props.sizes === "string" ? props.sizes : undefined}
+            />
+          )}
+        </>
       ) : null}
       {label ? (
         <Label

@@ -36,7 +36,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
       <button
         onClick={() => setIsOpen(true)}
         aria-label="Rechercher"
-        className={`flex h-11 w-11 items-center justify-center rounded-md transition-colors ${
+        className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-md transition-colors ${
           isSolid
             ? "text-dark-900 hover:text-yellow-electric"
             : "text-white hover:text-yellow-electric"
@@ -51,14 +51,14 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Fermer la recherche"
-              className="flex h-11 w-11 items-center justify-center rounded-md border border-dark-700 text-white"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-dark-700 text-white"
             >
               <XMarkIcon className="h-6" />
             </button>
           </div>
           <div className="flex flex-1 items-start justify-center px-6 pt-20">
             <Form
-              action="/search"
+              action="/catalogue"
               onSubmit={() => setIsOpen(false)}
               className="w-full max-w-xl"
             >
@@ -74,7 +74,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                 />
                 <button
                   type="submit"
-                  className="absolute right-4 top-1/2 -translate-y-1/2"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   <MagnifyingGlassIcon className="h-6 text-yellow-electric" />
                 </button>

@@ -157,7 +157,7 @@ const reshapeCollection = (
 
   return {
     ...collection,
-    path: `/search/${collection.handle}`,
+    path: `/catalogue/${collection.handle}`,
   };
 };
 
@@ -374,7 +374,7 @@ export async function getCollections(): Promise<Collection[]> {
           title: "All",
           description: "All products",
         },
-        path: "/search",
+        path: "/catalogue",
         updatedAt: new Date().toISOString(),
       },
     ];
@@ -393,7 +393,7 @@ export async function getCollections(): Promise<Collection[]> {
         title: "Tous",
         description: "Tous les produits",
       },
-      path: "/search",
+      path: "/catalogue",
       updatedAt: new Date().toISOString(),
     },
     // Filter out the `hidden` collections.
@@ -416,7 +416,7 @@ export async function getMenu(handle: string): Promise<Menu[]> {
     // Fallback menus for development without Shopify
     if (handle === "next-js-frontend-header-menu") {
       return [
-        { title: "Catalogue", path: "/search" },
+        { title: "Catalogue", path: "/catalogue" },
         { title: "À propos", path: "/about" },
         { title: "Blog", path: "/blog" },
         { title: "Contact", path: "/contact" },
@@ -424,7 +424,7 @@ export async function getMenu(handle: string): Promise<Menu[]> {
     }
     if (handle === "next-js-frontend-footer-menu") {
       return [
-        { title: "Catalogue", path: "/search" },
+        { title: "Catalogue", path: "/catalogue" },
         { title: "À propos", path: "/about" },
         { title: "Blog", path: "/blog" },
         { title: "Mentions légales", path: "/legal/mentions-legales" },
@@ -446,7 +446,7 @@ export async function getMenu(handle: string): Promise<Menu[]> {
       title: item.title,
       path: item.url
         .replace(domain, "")
-        .replace("/collections", "/search")
+        .replace("/collections", "/catalogue")
         .replace("/pages", ""),
     })) || []
   );

@@ -73,6 +73,11 @@ button {
   animation: marquee 30s linear infinite;
 }
 
+/* Collapsible details chevron rotation */
+details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
 /* Text stroke for outlined text */
 .text-stroke {
   -webkit-text-stroke: 2px #1A1A1A;

@@ -4,6 +4,10 @@ export default {
     inlineCss: true,
     useCache: true,
   },
+  redirects: async () => [
+    { source: '/search', destination: '/catalogue', permanent: true },
+    { source: '/search/:path*', destination: '/catalogue/:path*', permanent: true },
+  ],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
