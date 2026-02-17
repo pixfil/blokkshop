@@ -82,7 +82,7 @@ export default function CartModal({
                 "fixed bottom-0 right-0 top-0 z-10 flex h-full w-full flex-col border-l py-6 pl-6 pr-8 md:w-[520px]",
                 hasItems
                   ? "border-neutral-200 bg-white text-dark-900"
-                  : "border-dark-900/10 bg-yellow-electric text-dark-900",
+                  : "border-dark-900/10 bg-gradient-to-b from-[#FFFA63] to-[#FEE702] text-dark-900",
               )}
             >
 

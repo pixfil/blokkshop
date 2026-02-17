@@ -116,7 +116,7 @@ export function Gallery({
       <div className="flex flex-col-reverse gap-4 lg:flex-row">
         {/* Thumbnails */}
         {galleryItems.length > 1 ? (
-          <ul className="flex items-center gap-2 overflow-auto py-1 lg:flex-col lg:overflow-y-auto lg:py-0">
+          <ul className="flex items-center gap-2 overflow-x-auto py-1 lg:w-20 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:py-0">
             {galleryItems.map((item, index) => {
               const isActive = index === imageIndex;
               const isVideo = item.type === 'video' || item.type === 'external_video';
