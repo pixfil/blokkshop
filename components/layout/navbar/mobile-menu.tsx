@@ -90,8 +90,8 @@ export default function MobileMenu({
         aria-label="Ouvrir le menu"
         className={`flex h-11 w-11 items-center justify-center rounded-md transition-colors md:hidden ${
           isSolid
-            ? "text-dark-900 hover:text-yellow-electric"
-            : "text-white hover:text-yellow-electric"
+            ? "text-dark-900 hover:text-accent"
+            : "text-white hover:text-accent"
         }`}
       >
         <Bars3Icon className="h-5" />
@@ -141,7 +141,7 @@ export default function MobileMenu({
                       placeholder="Rechercher..."
                       autoComplete="off"
                       defaultValue={searchParams?.get("q") || ""}
-                      className="w-full border-b border-dark-600 bg-transparent px-0 py-2 text-sm text-white placeholder:text-dark-500 focus:border-yellow-electric focus:outline-none"
+                      className="w-full border-b border-dark-600 bg-transparent px-0 py-2 text-sm text-white placeholder:text-dark-500 focus:border-accent focus:outline-none"
                     />
                     <div className="absolute right-0 top-0 flex h-full items-center">
                       <MagnifyingGlassIcon className="h-4 text-dark-500" />
@@ -158,7 +158,7 @@ export default function MobileMenu({
                       className={clsx(
                         "flex-1 cursor-pointer py-3 text-center text-sm font-bold uppercase tracking-wider transition-colors",
                         activeTab === tab.id
-                          ? "border-b-2 border-yellow-electric text-yellow-electric"
+                          ? "border-b-2 border-accent text-accent"
                           : "text-dark-400 hover:text-white",
                       )}
                     >
@@ -185,7 +185,7 @@ export default function MobileMenu({
                                 href={link.path}
                                 prefetch={true}
                                 onClick={closeMobileMenu}
-                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-accent"
                               >
                                 {link.title}
                                 <ChevronRightIcon className="h-4 w-4 text-dark-600" />
@@ -203,7 +203,7 @@ export default function MobileMenu({
                     <Link
                       href="/catalogue"
                       onClick={closeMobileMenu}
-                      className="mb-4 flex items-center justify-between rounded bg-yellow-electric px-4 py-3 font-bold uppercase tracking-wider text-dark-900 transition-colors hover:bg-yellow-400"
+                      className="mb-4 flex items-center justify-between rounded bg-accent px-4 py-3 font-bold uppercase tracking-wider text-dark-900 transition-colors hover:bg-yellow-400"
                     >
                       Tous les produits
                       <ChevronRightIcon className="h-4 w-4" />
@@ -222,7 +222,7 @@ export default function MobileMenu({
                                 href={collection.path}
                                 prefetch={true}
                                 onClick={closeMobileMenu}
-                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-accent"
                               >
                                 {collection.title}
                                 <ChevronRightIcon className="h-4 w-4 text-dark-600" />
@@ -239,16 +239,16 @@ export default function MobileMenu({
                         </p>
                         <ul>
                           {[
-                            { title: "Rigging", path: "/catalogue/rigging" },
-                            { title: "Levage", path: "/catalogue/levage" },
-                            { title: "Scène", path: "/catalogue/scene" },
+                            { title: "Baudriers", path: "/catalogue/baudriers" },
+                            { title: "Cordes", path: "/catalogue/cordes" },
+                            { title: "Casques", path: "/catalogue/casques" },
                             { title: "Accessoires", path: "/catalogue/accessoires" },
                           ].map((item) => (
                             <li key={item.path}>
                               <Link
                                 href={item.path}
                                 onClick={closeMobileMenu}
-                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-accent"
                               >
                                 {item.title}
                                 <ChevronRightIcon className="h-4 w-4 text-dark-600" />

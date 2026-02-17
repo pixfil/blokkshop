@@ -2,12 +2,13 @@ import type { Metafield } from "lib/shopify/types";
 
 const METAFIELD_LABELS: Record<string, string> = {
   poids: "Poids",
-  cmu: "Charge maximale (CMU)",
   materiau: "Matériau",
   certification: "Certification",
   longueur: "Longueur",
   diametre: "Diamètre",
   reference_fabricant: "Ref. fabricant",
+  marque: "Marque",
+  norme: "Norme",
 };
 
 export function ProductSpecsTable({

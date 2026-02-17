@@ -4,7 +4,7 @@ const PRESS_ITEMS = [
   {
     name: 'Sono Magazine',
     logo: '/images/press/sono-magazine.svg',
-    quote: '"Rigging Shop s\'impose comme une référence pour l\'équipement scénique professionnel."',
+    quote: '"Blokk Shop s\'impose comme une référence pour l\'équipement d\'escalade et de travail en hauteur."',
     url: '#',
   },
   {
@@ -45,7 +45,7 @@ export function PressSection() {
             <a
               key={item.name}
               href={item.url}
-              className="group block border border-neutral-200 p-6 transition-all hover:border-yellow-electric hover:shadow-lg"
+              className="group block border border-neutral-200 p-6 transition-all hover:border-accent hover:shadow-lg"
             >
               {/* Logo placeholder */}
               <div className="mb-4 flex h-12 items-center justify-center grayscale transition-all group-hover:grayscale-0">

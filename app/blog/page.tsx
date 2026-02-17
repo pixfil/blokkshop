@@ -4,8 +4,8 @@ import { BlogGrid } from "components/blog/blog-grid";
 import { getBlogArticles } from "lib/shopify";
 
 export const metadata = {
-  title: "Blog - Rigging Shop",
-  description: "Actualités et conseils techniques sur le rigging professionnel.",
+  title: "Blog - Blokk Shop",
+  description: "Actualités et conseils techniques sur l'escalade et le travail en hauteur.",
 };
 
 export default async function BlogPage() {
@@ -23,17 +23,17 @@ export default async function BlogPage() {
               { label: "Blog" },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Actualités & Conseils
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold text-white md:text-7xl">
-            LES <span className="text-yellow-electric">ACTUS</span>
+            LES <span className="text-accent">ACTUS</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-dark-300">
             Guides techniques, nouveautés produits et actualités du secteur.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Blog content */}

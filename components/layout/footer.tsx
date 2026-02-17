@@ -21,13 +21,13 @@ export default async function Footer() {
           <div className="md:col-span-1">
             <Link className="flex items-center gap-2" href="/">
               <span className="font-heading text-2xl font-bold tracking-tight text-white">
-                RIGGING
-                <span className="text-yellow-electric">SHOP</span>
+                BLOKK
+                <span className="text-accent">SHOP</span>
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed">
-              Matériel de rigging professionnel pour le spectacle et
-              l&apos;événementiel.
+              Équipement d&apos;escalade, travail en hauteur et EPI.
+              Baudriers, casques, cordes et accessoires certifiés.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors hover:text-yellow-electric"
+                  className="transition-colors hover:text-accent"
                 >
                   À propos
                 </Link>
@@ -67,7 +67,7 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/livraison"
-                  className="transition-colors hover:text-yellow-electric"
+                  className="transition-colors hover:text-accent"
                 >
                   Livraison & Retours
                 </Link>
@@ -75,7 +75,7 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/faq"
-                  className="transition-colors hover:text-yellow-electric"
+                  className="transition-colors hover:text-accent"
                 >
                   FAQ
                 </Link>
@@ -83,7 +83,7 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/certifications"
-                  className="transition-colors hover:text-yellow-electric"
+                  className="transition-colors hover:text-accent"
                 >
                   Garanties & Certifications
                 </Link>
@@ -97,12 +97,12 @@ export default async function Footer() {
               Contact
             </h3>
             <ul className="space-y-3 text-sm">
-              <li>contact@riggingshop.fr</li>
+              <li>contact@blokk.shop</li>
               <li>+33 1 23 45 67 89</li>
               <li className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex border border-dark-500 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-yellow-electric hover:text-yellow-electric"
+                  className="inline-flex border border-dark-500 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-accent hover:text-accent"
                 >
                   Nous écrire
                 </Link>
@@ -125,16 +125,16 @@ export default async function Footer() {
           <div className="flex items-center gap-4">
             <Link
               href="/legal/mentions-legales"
-              className="hover:text-yellow-electric"
+              className="hover:text-accent"
             >
               Mentions légales
             </Link>
-            <Link href="/legal/cgv" className="hover:text-yellow-electric">
+            <Link href="/legal/cgv" className="hover:text-accent">
               CGV
             </Link>
             <Link
               href="/legal/politique-confidentialite"
-              className="hover:text-yellow-electric"
+              className="hover:text-accent"
             >
               Confidentialité
             </Link>

@@ -23,8 +23,8 @@ function PathFilterItem({ item }: { item: PathFilterItem }) {
         className={clsx(
           "w-full cursor-pointer rounded px-3 py-1.5 text-sm transition-colors",
           active
-            ? "bg-yellow-electric font-bold text-dark-900"
-            : "text-black hover:bg-yellow-electric/20",
+            ? "bg-accent font-bold text-dark-900"
+            : "text-black hover:bg-accent/20",
         )}
       >
         {item.title}
@@ -58,8 +58,8 @@ function SortFilterItem({ item }: { item: SortFilterItem }) {
         className={clsx(
           "w-full cursor-pointer rounded px-3 py-1.5 transition-colors",
           active
-            ? "bg-yellow-electric font-bold text-dark-900"
-            : "text-black hover:bg-yellow-electric/20",
+            ? "bg-accent font-bold text-dark-900"
+            : "text-black hover:bg-accent/20",
         )}
       >
         {item.title}

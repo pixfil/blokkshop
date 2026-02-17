@@ -1,12 +1,12 @@
 const items = [
-  { text: "RIGGING SHOP", filled: true },
-  { text: "ÉLINGUES", filled: false },
-  { text: "MANILLES", filled: true },
-  { text: "LEVAGE", filled: false },
-  { text: "PALANS", filled: true },
-  { text: "STRUCTURES", filled: false },
+  { text: "BLOKK SHOP", filled: true },
+  { text: "BAUDRIERS", filled: false },
+  { text: "CORDES", filled: true },
+  { text: "CASQUES", filled: false },
+  { text: "MOUSQUETONS", filled: true },
+  { text: "HARNAIS", filled: false },
   { text: "CERTIFIÉ CE", filled: true },
-  { text: "SPECTACLE", filled: false },
+  { text: "ESCALADE", filled: false },
 ];
 
 export function MarqueeTicker() {
@@ -15,7 +15,7 @@ export function MarqueeTicker() {
       <span
         className={
           item.filled
-            ? "font-heading text-5xl font-bold text-yellow-electric sm:text-6xl md:text-7xl lg:text-8xl"
+            ? "font-heading text-5xl font-bold text-accent sm:text-6xl md:text-7xl lg:text-8xl"
             : "text-stroke font-heading text-5xl font-bold sm:text-6xl md:text-7xl lg:text-8xl"
         }
       >

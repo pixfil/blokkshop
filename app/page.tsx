@@ -11,7 +11,7 @@ import { Suspense } from "react";
 
 export const metadata = {
   description:
-    "Matériel de rigging professionnel pour le spectacle et l'événementiel. Élingues, manilles, moteurs de levage et accessoires certifiés.",
+    "Équipement d'escalade, travail en hauteur et EPI. Baudriers, casques, cordes et accessoires certifiés des meilleures marques.",
   openGraph: {
     type: "website",
   },

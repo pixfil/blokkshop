@@ -3,9 +3,9 @@ import { Breadcrumbs } from 'components/layout/breadcrumbs';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Garanties & Certifications - Rigging Shop',
+  title: 'Garanties & Certifications - Blokk Shop',
   description:
-    'Découvrez les normes et certifications de nos produits de rigging : CE, EN 1492, EN 13414, EN 818. Engagement qualité et sécurité.',
+    'Découvrez les normes et certifications de nos équipements d\'escalade et EPI : CE, EN 362, EN 12492, EN 1891. Engagement qualité et sécurité.',
 };
 
 const normes = [
@@ -72,16 +72,16 @@ export default function CertificationsPage() {
               { label: 'Garanties & Certifications' },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Qualité & Conformité
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold text-white md:text-7xl">
-            GARANTIES<span className="text-yellow-electric"> &</span>
+            GARANTIES<span className="text-accent"> &</span>
             <br />
             CERTIFICATIONS
           </h1>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Normes - grille de cartes */}
@@ -97,9 +97,9 @@ export default function CertificationsPage() {
             {normes.map((norme) => (
               <div
                 key={norme.code}
-                className="group border border-neutral-200 p-8 transition-all hover:border-yellow-electric hover:shadow-lg"
+                className="group border border-neutral-200 p-8 transition-all hover:border-accent hover:shadow-lg"
               >
-                <span className="inline-block bg-yellow-electric px-3 py-1 font-mono text-xs font-bold text-dark-900">
+                <span className="inline-block bg-accent px-3 py-1 font-mono text-xs font-bold text-dark-900">
                   {norme.code}
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-bold text-dark-900">
@@ -115,7 +115,7 @@ export default function CertificationsPage() {
       </section>
 
       {/* Engagement qualité - fond jaune */}
-      <section className="bg-yellow-electric">
+      <section className="bg-accent">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-xs uppercase tracking-widest text-dark-600">
@@ -148,7 +148,7 @@ export default function CertificationsPage() {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {processSteps.map((step, i) => (
               <div key={step.step} className="relative">
-                <span className="font-heading text-6xl font-bold text-yellow-electric/30 md:text-8xl">
+                <span className="font-heading text-6xl font-bold text-accent/30 md:text-8xl">
                   {step.step}
                 </span>
                 <h3 className="-mt-4 font-heading text-xl font-bold text-dark-900 md:-mt-6">
@@ -193,7 +193,7 @@ export default function CertificationsPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center bg-yellow-electric px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-yellow-hover"
+            className="inline-flex items-center bg-accent px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-accent-hover"
           >
             Demander un certificat
           </Link>

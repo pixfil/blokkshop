@@ -86,14 +86,14 @@ export function BlogGrid({ articles }: { articles: Article[] }) {
               value={search}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder={strings.blogSearch}
-              className="w-full border border-dark-200 bg-white py-2.5 pl-10 pr-3 text-sm text-dark-900 placeholder:text-dark-400 focus:border-yellow-electric focus:outline-none"
+              className="w-full border border-dark-200 bg-white py-2.5 pl-10 pr-3 text-sm text-dark-900 placeholder:text-dark-400 focus:border-accent focus:outline-none"
             />
           </div>
           <div className="flex gap-3">
             <select
               value={category}
               onChange={(e) => handleCategory(e.target.value)}
-              className="flex-1 border border-dark-200 bg-white px-3 py-2.5 text-sm text-dark-900 focus:border-yellow-electric focus:outline-none"
+              className="flex-1 border border-dark-200 bg-white px-3 py-2.5 text-sm text-dark-900 focus:border-accent focus:outline-none"
             >
               <option value="">{strings.blogAllCategories}</option>
               {categories.map((cat) => (
@@ -105,7 +105,7 @@ export function BlogGrid({ articles }: { articles: Article[] }) {
             <select
               value={date}
               onChange={(e) => handleDate(e.target.value)}
-              className="flex-1 border border-dark-200 bg-white px-3 py-2.5 text-sm text-dark-900 focus:border-yellow-electric focus:outline-none"
+              className="flex-1 border border-dark-200 bg-white px-3 py-2.5 text-sm text-dark-900 focus:border-accent focus:outline-none"
             >
               <option value="">{strings.blogAllDates}</option>
               {dateFilters.map((df) => (
@@ -126,7 +126,7 @@ export function BlogGrid({ articles }: { articles: Article[] }) {
             {search ? (
               <button
                 onClick={() => removeFilter("search")}
-                className="inline-flex items-center gap-1 border border-dark-200 bg-white px-2.5 py-1 text-xs text-dark-700 transition-colors hover:border-yellow-electric"
+                className="inline-flex items-center gap-1 border border-dark-200 bg-white px-2.5 py-1 text-xs text-dark-700 transition-colors hover:border-accent"
               >
                 &ldquo;{search}&rdquo;
                 <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
@@ -137,7 +137,7 @@ export function BlogGrid({ articles }: { articles: Article[] }) {
             {category ? (
               <button
                 onClick={() => removeFilter("category")}
-                className="inline-flex items-center gap-1 bg-yellow-electric px-2.5 py-1 text-xs font-semibold text-dark-900 transition-colors hover:bg-yellow-hover"
+                className="inline-flex items-center gap-1 bg-accent px-2.5 py-1 text-xs font-semibold text-dark-900 transition-colors hover:bg-accent-hover"
               >
                 {category}
                 <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
@@ -148,7 +148,7 @@ export function BlogGrid({ articles }: { articles: Article[] }) {
             {date ? (
               <button
                 onClick={() => removeFilter("date")}
-                className="inline-flex items-center gap-1 border border-dark-200 bg-white px-2.5 py-1 text-xs text-dark-700 transition-colors hover:border-yellow-electric"
+                className="inline-flex items-center gap-1 border border-dark-200 bg-white px-2.5 py-1 text-xs text-dark-700 transition-colors hover:border-accent"
               >
                 {dateFilters.find((df) => df.value === date)?.label}
                 <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">

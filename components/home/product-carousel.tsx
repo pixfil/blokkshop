@@ -106,7 +106,7 @@ export function ProductCarousel({
               )}
               {/* Availability badge */}
               {product.availableForSale ? (
-                <span className="absolute right-3 top-3 bg-yellow-electric px-2.5 py-1 text-xs font-bold text-dark-900">
+                <span className="absolute right-3 top-3 bg-accent px-2.5 py-1 text-xs font-bold text-dark-900">
                   En stock
                 </span>
               ) : (

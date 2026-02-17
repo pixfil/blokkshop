@@ -23,7 +23,7 @@ export default function CGVPage() {
             <h2 className="mb-2 font-heading text-lg font-bold text-dark-900">Article 1 - Objet</h2>
             <p>
               Les présentes conditions générales de vente régissent les relations
-              contractuelles entre Rigging Shop et ses clients.
+              contractuelles entre Blokk Shop et ses clients.
             </p>
           </section>
           <section>

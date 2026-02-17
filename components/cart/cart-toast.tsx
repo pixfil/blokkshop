@@ -3,7 +3,7 @@ import { toast } from "sonner";
 export function showCartToast(productTitle: string) {
   toast.custom(
     (id) => (
-      <div className="flex w-[360px] items-center gap-3 rounded border border-yellow-electric bg-yellow-electric px-4 py-3 shadow-lg">
+      <div className="flex w-[360px] items-center gap-3 rounded border border-accent bg-accent px-4 py-3 shadow-lg">
         <svg
           className="h-5 w-5 shrink-0 text-dark-900"
           fill="none"

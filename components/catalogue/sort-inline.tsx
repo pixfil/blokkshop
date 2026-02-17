@@ -63,8 +63,8 @@ export function SortInline() {
         className={clsx(
           "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200",
           open
-            ? "border-yellow-electric bg-yellow-electric/10 text-dark-900 shadow-sm"
-            : "border-neutral-300 bg-white text-dark-900 hover:border-yellow-electric hover:shadow-sm",
+            ? "border-accent bg-accent/10 text-dark-900 shadow-sm"
+            : "border-neutral-300 bg-white text-dark-900 hover:border-accent hover:shadow-sm",
         )}
       >
         <span className="text-neutral-500 font-medium">Trier :</span>
@@ -99,12 +99,12 @@ export function SortInline() {
               className={clsx(
                 "flex w-full cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors duration-150",
                 isActive
-                  ? "bg-yellow-electric/15 text-dark-900"
+                  ? "bg-accent/15 text-dark-900"
                   : "text-neutral-700 hover:bg-neutral-100/80",
               )}
             >
               {s.title}
-              {isActive && <CheckIcon className="h-4 w-4 text-yellow-electric" strokeWidth={2.5} />}
+              {isActive && <CheckIcon className="h-4 w-4 text-accent" strokeWidth={2.5} />}
             </button>
           );
         })}

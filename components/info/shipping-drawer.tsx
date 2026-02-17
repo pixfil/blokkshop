@@ -51,7 +51,7 @@ export function ShippingDrawer({
             </li>
             <li className="flex justify-between font-medium text-dark-900">
               <span>&gt; 500&#8239;&#8364; HT</span>
-              <span className="text-yellow-hover">Gratuit</span>
+              <span className="text-accent-hover">Gratuit</span>
             </li>
           </ul>
         </div>

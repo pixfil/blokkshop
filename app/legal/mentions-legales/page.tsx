@@ -19,9 +19,9 @@ export default function MentionsLegalesPage() {
         <div className="space-y-6 text-sm text-dark-500">
           <section>
             <h2 className="mb-2 font-heading text-lg font-bold text-dark-900">Éditeur du site</h2>
-            <p>Rigging Shop</p>
+            <p>Blokk Shop</p>
             <p>Adresse : [À compléter]</p>
-            <p>Email : contact@riggingshop.fr</p>
+            <p>Email : contact@blokk.shop</p>
             <p>Téléphone : +33 1 23 45 67 89</p>
           </section>
           <section>

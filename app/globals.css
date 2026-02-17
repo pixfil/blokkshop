@@ -5,12 +5,12 @@
 
 @theme {
   /* Couleurs principales */
-  --color-yellow-electric: #FDE905;
-  --color-yellow-hover: #E5D204;
-  --color-yellow-light: #FEF9C3;
+  --color-accent: #95C43F;
+  --color-accent-hover: #7DA832;
+  --color-accent-light: #D4E8B0;
 
   /* Couleurs sombres */
-  --color-dark-900: #1A1A1A;
+  --color-dark-900: #2A2A2A;
   --color-dark-800: #2D2D2D;
   --color-dark-700: #3D3D3D;
   --color-dark-600: #4A4A4A;
@@ -56,7 +56,7 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-yellow-electric focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50;
 }
 
 /* Marquee ticker animation */
@@ -80,7 +80,7 @@ details[open] > summary svg {
 
 /* Text stroke for outlined text */
 .text-stroke {
-  -webkit-text-stroke: 2px #1A1A1A;
+  -webkit-text-stroke: 2px #2A2A2A;
   color: transparent;
 }
 .text-stroke-white {

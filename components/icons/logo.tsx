@@ -10,8 +10,8 @@ export default function LogoIcon({
       {...props}
       className={clsx("font-heading text-lg font-bold tracking-tight", className)}
     >
-      RIGGING
-      <span className="text-yellow-electric">SHOP</span>
+      BLOKK
+      <span className="text-accent">SHOP</span>
     </span>
   );
 }

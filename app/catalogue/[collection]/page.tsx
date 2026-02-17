@@ -25,7 +25,7 @@ export async function generateMetadata(props: {
   };
 }
 
-const RESERVED_PARAMS = new Set(["sort", "q", "availability"]);
+const RESERVED_PARAMS = new Set(["sort", "q", "availability", "brand", "priceMin", "priceMax"]);
 
 export default async function CategoryPage(props: {
   params: Promise<{ collection: string }>;
@@ -33,7 +33,7 @@ export default async function CategoryPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  const { sort, availability } = searchParams as { [key: string]: string };
+  const { sort, availability, brand, priceMin, priceMax } = searchParams as { [key: string]: string };
   const { sortKey, reverse } =
     sorting.find((item) => item.slug === sort) || defaultSort;
 
@@ -46,6 +46,25 @@ export default async function CategoryPage(props: {
 
   if (availability === "in-stock") {
     products = products.filter((p) => p.availableForSale);
+  }
+
+  // Filter by brand
+  if (brand) {
+    const brands = brand.split(",").filter(Boolean);
+    products = products.filter((p) => {
+      const brandMeta = p.metafields?.find((m) => m?.key === "marque");
+      return brandMeta?.value && brands.includes(brandMeta.value);
+    });
+  }
+
+  // Filter by price range
+  if (priceMin || priceMax) {
+    const min = priceMin ? parseFloat(priceMin) : 0;
+    const max = priceMax ? parseFloat(priceMax) : Infinity;
+    products = products.filter((p) => {
+      const price = parseFloat(p.priceRange.minVariantPrice.amount);
+      return price >= min && price <= max;
+    });
   }
 
   // Filter by dynamic options (Couleur, Taille, etc.)

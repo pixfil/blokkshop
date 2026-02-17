@@ -4,6 +4,8 @@ import { sorting } from "lib/constants";
 import { FilterItemList } from "components/layout/search/filter";
 import { AvailabilityFilter } from "./availability-filter";
 import { OptionFilters } from "./option-filters";
+import { BrandFilter } from "./brand-filter";
+import { PriceFilter } from "./price-filter";
 
 async function CollectionItems() {
   const collections = await getCollections();
@@ -46,30 +48,43 @@ const SIZE_OPTION_NAMES = new Set([
 // Skip "Default Title" and other non-meaningful option names
 const IGNORED_OPTIONS = new Set(["Title"]);
 
-async function DynamicOptionFilters() {
+async function DynamicFilters() {
   const products = await getProducts({});
-  const optionMap = new Map<string, Set<string>>();
 
+  // --- Brand filter (from metafields) ---
+  const brandCounts = new Map<string, number>();
+  for (const product of products) {
+    const brandMeta = product.metafields?.find((m) => m?.key === "marque");
+    if (brandMeta?.value) {
+      brandCounts.set(brandMeta.value, (brandCounts.get(brandMeta.value) || 0) + 1);
+    }
+  }
+  const brands = Array.from(brandCounts.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  // --- Price filter (min/max from all products) ---
+  let priceMin = Infinity;
+  let priceMax = 0;
+  for (const product of products) {
+    const low = parseFloat(product.priceRange.minVariantPrice.amount);
+    const high = parseFloat(product.priceRange.maxVariantPrice.amount);
+    if (low < priceMin) priceMin = low;
+    if (high > priceMax) priceMax = high;
+  }
+  if (priceMin === Infinity) priceMin = 0;
+
+  // --- Dynamic option filters (Couleur, Taille, etc.) ---
+  const optionMap = new Map<string, Set<string>>();
   for (const product of products) {
     for (const option of product.options) {
       if (IGNORED_OPTIONS.has(option.name)) continue;
-      if (
-        option.values.length === 1 &&
-        option.values[0] === "Default Title"
-      ) {
-        continue;
-      }
-
-      if (!optionMap.has(option.name)) {
-        optionMap.set(option.name, new Set());
-      }
+      if (option.values.length === 1 && option.values[0] === "Default Title") continue;
+      if (!optionMap.has(option.name)) optionMap.set(option.name, new Set());
       const set = optionMap.get(option.name)!;
-      for (const v of option.values) {
-        set.add(v);
-      }
+      for (const v of option.values) set.add(v);
     }
   }
-
   const options = Array.from(optionMap.entries()).map(([name, values]) => ({
     name,
     displayName: OPTION_NAME_FR[name] || name,
@@ -78,9 +93,38 @@ async function DynamicOptionFilters() {
     values: Array.from(values).sort(),
   }));
 
-  if (options.length === 0) return null;
+  return (
+    <>
+      {/* Brand filter */}
+      {brands.length > 0 && (
+        <details open className="group border-b border-neutral-200 pb-4 pt-4">
+          <summary className="flex cursor-pointer items-center justify-between py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500 [&::-webkit-details-marker]:hidden">
+            Marque
+            <ChevronIcon />
+          </summary>
+          <div className="mt-2 max-h-48 overflow-y-auto">
+            <BrandFilter brands={brands} />
+          </div>
+        </details>
+      )}
 
-  return <OptionFilters options={options} />;
+      {/* Price filter */}
+      {priceMax > priceMin && (
+        <details open className="group border-b border-neutral-200 pb-4 pt-4">
+          <summary className="flex cursor-pointer items-center justify-between py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500 [&::-webkit-details-marker]:hidden">
+            Prix
+            <ChevronIcon />
+          </summary>
+          <div className="mt-2">
+            <PriceFilter min={Math.floor(priceMin)} max={Math.ceil(priceMax)} />
+          </div>
+        </details>
+      )}
+
+      {/* Dynamic option filters */}
+      {options.length > 0 && <OptionFilters options={options} />}
+    </>
+  );
 }
 
 function ChevronIcon() {
@@ -100,7 +144,7 @@ function ChevronIcon() {
 export function CatalogueSidebar() {
   return (
     <aside className="sticky top-[136px] hidden w-full flex-none self-start md:block md:max-w-[250px]">
-      {/* Availability — first */}
+      {/* Availability */}
       <details open className="group border-b border-neutral-200 pb-4">
         <summary className="flex cursor-pointer items-center justify-between py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500 [&::-webkit-details-marker]:hidden">
           Disponibilité
@@ -113,9 +157,9 @@ export function CatalogueSidebar() {
         </div>
       </details>
 
-      {/* Dynamic option filters (Couleur, Taille, etc.) — before categories */}
+      {/* Brand + Price + Dynamic option filters (all from products data) */}
       <Suspense fallback={null}>
-        <DynamicOptionFilters />
+        <DynamicFilters />
       </Suspense>
 
       {/* Categories */}

@@ -29,7 +29,7 @@ function AddToCartButton() {
     <button
       aria-label="Ajouter au panier"
       disabled={pending}
-      className="group relative flex w-full cursor-pointer items-center justify-center rounded bg-yellow-electric p-4 font-medium tracking-wide text-dark-900 transition-all hover:brightness-105 disabled:opacity-80"
+      className="group relative flex w-full cursor-pointer items-center justify-center rounded bg-accent p-4 font-medium tracking-wide text-dark-900 transition-all hover:brightness-105 disabled:opacity-80"
     >
       {pending ? (
         <span className="flex items-center gap-1">
@@ -192,7 +192,7 @@ export function QuickViewPanel({
             {/* Price */}
             <div className="mb-4">
               <Price
-                className="inline-block bg-yellow-electric px-3 py-1 text-sm font-bold text-dark-900"
+                className="inline-block bg-accent px-3 py-1 text-sm font-bold text-dark-900"
                 amount={product.priceRange.minVariantPrice.amount}
                 currencyCode={product.priceRange.minVariantPrice.currencyCode}
                 suffix="HT"
@@ -239,8 +239,8 @@ export function QuickViewPanel({
                             className={clsx(
                               "flex min-w-[48px] cursor-pointer items-center justify-center rounded border px-2 py-1 text-sm",
                               {
-                                "cursor-default border-yellow-electric bg-yellow-electric font-bold text-dark-900": isActive,
-                                "bg-neutral-100 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-yellow-electric":
+                                "cursor-default border-accent bg-accent font-bold text-dark-900": isActive,
+                                "bg-neutral-100 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-accent":
                                   !isActive && isAvailableForSale,
                                 "relative z-10 cursor-not-allowed overflow-hidden bg-neutral-100 text-neutral-500 ring-1 ring-neutral-300 before:absolute before:inset-x-0 before:-z-10 before:h-px before:-rotate-45 before:bg-neutral-300 before:transition-transform":
                                   !isAvailableForSale,
@@ -262,14 +262,14 @@ export function QuickViewPanel({
               {!product.availableForSale ? (
                 <button
                   disabled
-                  className="relative flex w-full cursor-not-allowed items-center justify-center rounded bg-yellow-electric p-4 tracking-wide text-dark-900 opacity-60"
+                  className="relative flex w-full cursor-not-allowed items-center justify-center rounded bg-accent p-4 tracking-wide text-dark-900 opacity-60"
                 >
                   Rupture de stock
                 </button>
               ) : !selectedVariantId ? (
                 <button
                   disabled
-                  className="relative flex w-full cursor-not-allowed items-center justify-center rounded bg-yellow-electric p-4 tracking-wide text-dark-900 opacity-60"
+                  className="relative flex w-full cursor-not-allowed items-center justify-center rounded bg-accent p-4 tracking-wide text-dark-900 opacity-60"
                 >
                   <div className="absolute left-0 ml-4">
                     <PlusIcon className="h-5" />
@@ -296,7 +296,7 @@ export function QuickViewPanel({
             {/* Details link */}
             <Link
               href={`/product/${product.handle}`}
-              className="inline-flex items-center gap-1 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-yellow-electric"
+              className="inline-flex items-center gap-1 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-accent"
             >
               Voir les détails
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -3,8 +3,8 @@ import { Breadcrumbs } from "components/layout/breadcrumbs";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Contact - Rigging Shop",
-  description: "Contactez Rigging Shop pour toute demande de renseignement ou devis.",
+  title: "Contact - Blokk Shop",
+  description: "Contactez Blokk Shop pour toute demande de renseignement ou devis sur l'équipement d'escalade et EPI.",
 };
 
 export default function ContactPage() {
@@ -20,11 +20,11 @@ export default function ContactPage() {
               { label: "Contact" },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Parlons de votre projet
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold text-white md:text-7xl">
-            CONTACTEZ<span className="text-yellow-electric">-</span>
+            CONTACTEZ<span className="text-accent">-</span>
             <br />
             NOUS
           </h1>
@@ -32,7 +32,7 @@ export default function ContactPage() {
             Notre équipe vous répond sous 24h.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Formulaire + coordonnées */}
@@ -57,7 +57,7 @@ export default function ContactPage() {
                     id="name"
                     name="name"
                     required
-                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-yellow-electric focus:outline-none"
+                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                     id="email"
                     name="email"
                     required
-                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-yellow-electric focus:outline-none"
+                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                     type="text"
                     id="subject"
                     name="subject"
-                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-yellow-electric focus:outline-none"
+                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
@@ -92,7 +92,7 @@ export default function ContactPage() {
                     name="message"
                     rows={5}
                     required
-                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-yellow-electric focus:outline-none"
+                    className="w-full border border-neutral-200 px-4 py-3 text-sm transition-colors focus:border-accent focus:outline-none"
                   />
                 </div>
                 <button
@@ -114,22 +114,22 @@ export default function ContactPage() {
               </h2>
               <div className="mt-8 space-y-8">
                 <div>
-                  <div className="mb-3 h-1 w-12 bg-yellow-electric" />
+                  <div className="mb-3 h-1 w-12 bg-accent" />
                   <p className="font-heading text-lg font-bold text-dark-900">Email</p>
-                  <p className="mt-1 text-dark-500">contact@riggingshop.fr</p>
+                  <p className="mt-1 text-dark-500">contact@blokk.shop</p>
                 </div>
                 <div>
-                  <div className="mb-3 h-1 w-12 bg-yellow-electric" />
+                  <div className="mb-3 h-1 w-12 bg-accent" />
                   <p className="font-heading text-lg font-bold text-dark-900">Téléphone</p>
                   <p className="mt-1 text-dark-500">+33 1 23 45 67 89</p>
                 </div>
                 <div>
-                  <div className="mb-3 h-1 w-12 bg-yellow-electric" />
+                  <div className="mb-3 h-1 w-12 bg-accent" />
                   <p className="font-heading text-lg font-bold text-dark-900">Horaires</p>
                   <p className="mt-1 text-dark-500">Lundi - Vendredi : 9h - 18h</p>
                 </div>
                 <div>
-                  <div className="mb-3 h-1 w-12 bg-yellow-electric" />
+                  <div className="mb-3 h-1 w-12 bg-accent" />
                   <p className="font-heading text-lg font-bold text-dark-900">Adresse</p>
                   <p className="mt-1 text-dark-500">Paris, France</p>
                 </div>
@@ -152,7 +152,7 @@ export default function ContactPage() {
           </div>
           <Link
             href="/catalogue"
-            className="inline-flex items-center bg-yellow-electric px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-yellow-hover"
+            className="inline-flex items-center bg-accent px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-accent-hover"
           >
             Voir le catalogue
           </Link>

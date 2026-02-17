@@ -102,12 +102,13 @@ const productFragment = /* GraphQL */ `
     updatedAt
     metafields(identifiers: [
       { namespace: "custom", key: "poids" },
-      { namespace: "custom", key: "cmu" },
       { namespace: "custom", key: "materiau" },
       { namespace: "custom", key: "certification" },
       { namespace: "custom", key: "longueur" },
       { namespace: "custom", key: "diametre" },
-      { namespace: "custom", key: "reference_fabricant" }
+      { namespace: "custom", key: "reference_fabricant" },
+      { namespace: "custom", key: "marque" },
+      { namespace: "custom", key: "norme" }
     ]) {
       namespace
       key

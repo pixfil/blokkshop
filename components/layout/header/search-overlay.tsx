@@ -10,14 +10,14 @@ import { searchPredictive, type PredictiveSearchResults } from "lib/actions/sear
 import { strings } from "lib/constants/strings.fr";
 
 const POPULAR_TAGS = [
-  { label: "Rigging", href: "/catalogue/rigging" },
-  { label: "Levage", href: "/catalogue/levage" },
-  { label: "Scène", href: "/catalogue/scene" },
-  { label: "Manilles", href: "/catalogue?q=manilles" },
-  { label: "Élingues", href: "/catalogue?q=élingues" },
+  { label: "Baudriers", href: "/catalogue?q=baudriers" },
+  { label: "Cordes", href: "/catalogue?q=cordes" },
+  { label: "Casques", href: "/catalogue?q=casques" },
   { label: "Mousquetons", href: "/catalogue?q=mousquetons" },
-  { label: "Truss", href: "/catalogue?q=truss" },
-  { label: "Moteurs", href: "/catalogue?q=moteurs" },
+  { label: "Harnais", href: "/catalogue?q=harnais" },
+  { label: "Petzl", href: "/catalogue?q=petzl" },
+  { label: "Longes", href: "/catalogue?q=longes" },
+  { label: "Antichute", href: "/catalogue?q=antichute" },
 ];
 
 const EMPTY_RESULTS: PredictiveSearchResults = {
@@ -107,8 +107,8 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
         aria-label="Rechercher"
         className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:ring-0 focus-visible:ring-offset-0 ${
           isSolid
-            ? "text-dark-900 hover:text-yellow-electric"
-            : "text-white hover:text-yellow-electric"
+            ? "text-dark-900 hover:text-accent"
+            : "text-white hover:text-accent"
         }`}
       >
         <MagnifyingGlassIcon className="h-5" />
@@ -121,7 +121,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
             <button
               onClick={close}
               aria-label="Fermer la recherche"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-dark-700 text-white hover:border-yellow-electric hover:text-yellow-electric transition-colors"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-dark-700 text-white hover:border-accent hover:text-accent transition-colors"
             >
               <XMarkIcon className="h-6" />
             </button>
@@ -139,13 +139,13 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={strings.searchPlaceholder}
                     autoComplete="off"
-                    className="w-full rounded border-2 border-yellow-electric bg-dark-800 px-6 py-4 text-lg text-white placeholder:text-dark-400 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
+                    className="w-full rounded border-2 border-accent bg-dark-800 px-6 py-4 text-lg text-white placeholder:text-dark-400 focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
                   />
                   <button
                     type="submit"
                     className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer"
                   >
-                    <MagnifyingGlassIcon className="h-6 text-yellow-electric" />
+                    <MagnifyingGlassIcon className="h-6 text-accent" />
                   </button>
                 </div>
               </form>
@@ -156,7 +156,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                   {/* Loading state */}
                   {isPending ? (
                     <div className="flex items-center justify-center py-8">
-                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-dark-600 border-t-yellow-electric" />
+                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-dark-600 border-t-accent" />
                       <span className="ml-3 text-sm text-dark-400">
                         {strings.searchLoading}
                       </span>
@@ -208,7 +208,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                                   <Price
                                     amount={product.price.amount}
                                     currencyCode={product.price.currencyCode}
-                                    className="text-sm text-yellow-electric"
+                                    className="text-sm text-accent"
                                     currencyCodeClassName="text-xs text-dark-400"
                                   />
                                 </div>
@@ -282,7 +282,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                           `/catalogue?q=${encodeURIComponent(query.trim())}`
                         )
                       }
-                      className="mt-4 w-full rounded bg-yellow-electric px-6 py-3 text-center font-bold text-dark-900 transition-colors hover:bg-yellow-400 cursor-pointer"
+                      className="mt-4 w-full rounded bg-accent px-6 py-3 text-center font-bold text-dark-900 transition-colors hover:bg-accent-hover cursor-pointer"
                     >
                       {strings.searchViewAll}
                     </button>
@@ -321,7 +321,7 @@ function PopularTags({
           <button
             key={tag.label}
             onClick={() => onNavigate(tag.href)}
-            className="rounded-full bg-dark-700 px-4 py-2 text-sm text-white transition-colors hover:bg-yellow-electric hover:text-dark-900 cursor-pointer"
+            className="rounded-full bg-dark-700 px-4 py-2 text-sm text-white transition-colors hover:bg-accent hover:text-dark-900 cursor-pointer"
           >
             {tag.label}
           </button>

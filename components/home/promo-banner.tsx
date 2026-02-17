@@ -4,7 +4,7 @@ export function PromoBanner() {
   return (
     <section className="bg-dark-900">
       <div className="mx-auto max-w-7xl px-6 py-20">
-        <div className="relative overflow-hidden bg-yellow-electric p-10 md:p-16">
+        <div className="relative overflow-hidden bg-accent p-10 md:p-16">
           {/* Decorative elements */}
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-dark-900/5" />
           <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-dark-900/5" />

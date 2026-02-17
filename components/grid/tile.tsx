@@ -22,10 +22,10 @@ export function GridTileImage({
   return (
     <div
       className={clsx(
-        "group flex h-full w-full items-center justify-center overflow-hidden border bg-white transition-all duration-300 hover:border-yellow-electric hover:shadow-lg",
+        "group flex h-full w-full items-center justify-center overflow-hidden border bg-white transition-all duration-300 hover:border-accent hover:shadow-lg",
         {
           relative: label,
-          "border-2 border-yellow-electric": active,
+          "border-2 border-accent": active,
           "border-neutral-200": !active,
         },
       )}

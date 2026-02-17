@@ -21,10 +21,10 @@ export default async function OpengraphImage(
 
   return new ImageResponse(
     (
-      <div tw="flex h-full w-full flex-col items-center justify-center bg-[#1A1A1A]">
+      <div tw="flex h-full w-full flex-col items-center justify-center bg-[#2A2A2A]">
         <div tw="flex items-center mb-8">
-          <span tw="text-6xl font-bold text-white">RIGGING</span>
-          <span tw="text-6xl font-bold text-[#FDE905]">SHOP</span>
+          <span tw="text-6xl font-bold text-white">BLOKK</span>
+          <span tw="text-6xl font-bold text-[#95C43F]">SHOP</span>
         </div>
         {title ? (
           <p tw="text-3xl text-gray-300">{title}</p>

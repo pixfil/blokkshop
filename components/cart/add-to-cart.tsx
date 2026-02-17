@@ -19,7 +19,7 @@ function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   const buttonClasses =
-    "group relative flex w-full items-center justify-center rounded bg-yellow-electric p-4 font-medium tracking-wide text-dark-900 transition-all";
+    "group relative flex w-full items-center justify-center rounded bg-accent p-4 font-medium tracking-wide text-dark-900 transition-all";
   const disabledClasses = "cursor-not-allowed opacity-60";
 
   if (!availableForSale) {

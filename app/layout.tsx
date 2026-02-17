@@ -37,7 +37,7 @@ export const metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Matériel de rigging professionnel pour le spectacle et l'événementiel. Élingues, manilles, moteurs de levage et accessoires certifiés.",
+    "Équipement d'escalade, travail en hauteur et EPI. Baudriers, casques, cordes et accessoires certifiés des meilleures marques.",
   robots: {
     follow: true,
     index: true,
@@ -56,7 +56,7 @@ export default async function RootLayout({
       lang="fr"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans antialiased bg-neutral-50 text-black selection:bg-yellow-electric/30">
+      <body className="font-sans antialiased bg-neutral-50 text-black selection:bg-accent/30">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -66,7 +66,7 @@ export function AnnouncementBar() {
             <>
               <span className="hidden text-dark-500 sm:inline">|</span>
               <p className="hidden items-center gap-1 sm:flex">
-                <span className="text-yellow-electric">Offre flash</span>
+                <span className="text-accent">Offre flash</span>
                 <span className="font-mono tabular-nums text-white">
                   {pad(countdown.j)}j {pad(countdown.h)}h {pad(countdown.m)}m {pad(countdown.s)}s
                 </span>

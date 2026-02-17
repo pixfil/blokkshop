@@ -8,7 +8,7 @@ export default function Error({ reset }: { reset: () => void }) {
         Un problème est survenu. Veuillez réessayer.
       </p>
       <button
-        className="mx-auto mt-4 flex w-full items-center justify-center rounded bg-yellow-electric p-4 tracking-wide text-dark-900 hover:opacity-90"
+        className="mx-auto mt-4 flex w-full items-center justify-center rounded bg-accent p-4 tracking-wide text-dark-900 hover:opacity-90"
         onClick={() => reset()}
       >
         Réessayer

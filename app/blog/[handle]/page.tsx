@@ -47,7 +47,7 @@ export default async function BlogArticlePage(props: {
   );
   const relatedArticles = [...sameCategory, ...differentCategory].slice(0, 3);
 
-  const articleUrl = `https://rigging-shop.fr/blog/${article.handle}`;
+  const articleUrl = `https://blokk.shop/blog/${article.handle}`;
 
   return (
     <>
@@ -93,7 +93,7 @@ export default async function BlogArticlePage(props: {
             {article.category ? (
               <Badge variant="yellow">{article.category}</Badge>
             ) : null}
-            <span className="font-mono text-xs uppercase tracking-widest text-yellow-electric">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               {new Date(article.publishedAt).toLocaleDateString("fr-FR", {
                 year: "numeric",
                 month: "long",
@@ -111,7 +111,7 @@ export default async function BlogArticlePage(props: {
             </p>
           ) : null}
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Article content */}

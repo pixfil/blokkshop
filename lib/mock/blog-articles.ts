@@ -46,7 +46,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Guide : comment choisir ses élingues textiles | Rigging Shop",
+      title: "Guide : comment choisir ses élingues textiles | Blokk Shop",
       description:
         "CMU, facteur de mode, code couleur… Le guide complet pour bien choisir vos élingues textiles de levage.",
     },
@@ -59,9 +59,9 @@ export const MOCK_ARTICLES: Article[] = [
     handle: "normes-levage-ce-en-2025",
     title: "Normes de levage CE & EN : ce qui change en 2025",
     excerpt:
-      "Tour d'horizon des évolutions réglementaires européennes pour le matériel de levage et de rigging en 2025.",
+      "Tour d'horizon des évolutions réglementaires européennes pour le matériel d'escalade et de travail en hauteur en 2025.",
     excerptHtml:
-      "<p>Tour d'horizon des évolutions réglementaires européennes pour le matériel de levage et de rigging en 2025.</p>",
+      "<p>Tour d'horizon des évolutions réglementaires européennes pour le matériel d'escalade et de travail en hauteur en 2025.</p>",
     content: "",
     contentHtml: `
       <h2>Un cadre réglementaire en constante évolution</h2>
@@ -73,7 +73,7 @@ export const MOCK_ARTICLES: Article[] = [
       <h2>Marquage CE — Nouvelles obligations</h2>
       <p>Le marquage CE intègre désormais une déclaration de performance environnementale. Les fabricants doivent communiquer l'empreinte carbone de leurs produits, un pas vers une industrie du levage plus responsable.</p>
       <h2>Ce que ça change pour vous</h2>
-      <p>En tant que professionnel, assurez-vous que votre matériel porte bien les nouvelles mentions obligatoires lors de vos prochains achats. Chez Rigging Shop, l'ensemble de notre catalogue est déjà conforme aux dernières révisions.</p>
+      <p>En tant que professionnel, assurez-vous que votre matériel porte bien les nouvelles mentions obligatoires lors de vos prochains achats. Chez Blokk Shop, l'ensemble de notre catalogue est déjà conforme aux dernières révisions.</p>
     `,
     image: {
       url: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&q=80",
@@ -82,7 +82,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Normes de levage CE & EN 2025 | Rigging Shop",
+      title: "Normes de levage CE & EN 2025 | Blokk Shop",
       description:
         "Découvrez les évolutions des normes EN 1492, EN 818 et du marquage CE pour le matériel de levage en 2025.",
     },
@@ -113,7 +113,7 @@ export const MOCK_ARTICLES: Article[] = [
       <h2>Calcul de charge</h2>
       <p>Toujours appliquer un coefficient de sécurité minimum de 8:1 pour les charges suspendues au-dessus du public (recommandation ESTA/PLASA). Ne jamais se fier à une estimation visuelle du poids.</p>
       <h2>Documentation</h2>
-      <p>Chaque installation doit faire l'objet d'un plan de rigging documenté : position des points, charges par point, matériel utilisé avec ses numéros de série. Ce document est votre assurance en cas de contrôle ou d'incident.</p>
+      <p>Chaque installation doit faire l'objet d'un plan de sécurité documenté : position des points, charges par point, matériel utilisé avec ses numéros de série. Ce document est votre assurance en cas de contrôle ou d'incident.</p>
     `,
     image: {
       url: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80",
@@ -122,7 +122,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Sécurité des accroches spectacle | Rigging Shop",
+      title: "Sécurité des accroches spectacle | Blokk Shop",
       description:
         "Bonnes pratiques pour sécuriser vos accroches sur structures de spectacle : inspection, calcul de charges, documentation.",
     },
@@ -166,7 +166,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Entretien des manilles lyre et droite | Rigging Shop",
+      title: "Entretien des manilles lyre et droite | Blokk Shop",
       description:
         "Manille lyre ou droite ? Guide comparatif et conseils d'entretien pour vos accessoires de levage.",
     },
@@ -196,7 +196,7 @@ export const MOCK_ARTICLES: Article[] = [
         <li><strong>Alimentation</strong> — 400V triphasé en standard. Vérifiez la disponibilité de l'alimentation sur vos lieux de prestation.</li>
       </ul>
       <h2>Notre sélection</h2>
-      <p>Rigging Shop propose des moteurs de levage des principales marques du secteur, tous conformes D8+ et livrés avec leur certificat de conformité. N'hésitez pas à nous consulter pour un devis adapté à votre parc.</p>
+      <p>Blokk Shop propose des moteurs de levage des principales marques du secteur, tous conformes D8+ et livrés avec leur certificat de conformité. N'hésitez pas à nous consulter pour un devis adapté à votre parc.</p>
     `,
     image: {
       url: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1200&q=80",
@@ -205,9 +205,9 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Guide d'achat moteurs de levage spectacle | Rigging Shop",
+      title: "Guide d'achat moteurs de levage spectacle | Blokk Shop",
       description:
-        "Chain hoists pour le spectacle : capacités, norme D8+, critères de choix. Le guide complet par Rigging Shop.",
+        "Chain hoists pour le spectacle : capacités, norme D8+, critères de choix. Le guide complet par Blokk Shop.",
     },
     publishedAt: "2025-09-05T11:00:00Z",
     category: "Guides techniques",
@@ -255,7 +255,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Checklist inspection matériel de levage | Rigging Shop",
+      title: "Checklist inspection matériel de levage | Blokk Shop",
       description:
         "Checklist complète pour l'inspection périodique de votre matériel de levage : élingues, manilles, connecteurs.",
     },
@@ -300,7 +300,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Câbles acier : composition et usure | Rigging Shop",
+      title: "Câbles acier : composition et usure | Blokk Shop",
       description:
         "Comprendre la structure d'un câble acier et détecter les signes d'usure pour garantir la sécurité de vos opérations de levage.",
     },
@@ -339,7 +339,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Réglementation travail en hauteur 2025 | Rigging Shop",
+      title: "Réglementation travail en hauteur 2025 | Blokk Shop",
       description:
         "Les obligations légales 2025 pour le travail en hauteur : EPI, formation, plan de prévention.",
     },
@@ -379,7 +379,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Palans manuels vs électriques | Rigging Shop",
+      title: "Palans manuels vs électriques | Blokk Shop",
       description:
         "Comparatif palans manuels et électriques : coût, capacité, vitesse. Guide pour choisir le bon palan.",
     },
@@ -389,18 +389,18 @@ export const MOCK_ARTICLES: Article[] = [
   },
   {
     id: "mock-10",
-    handle: "rigging-shop-partenaire-salon-prolight-2025",
-    title: "Rigging Shop partenaire du salon Prolight+Sound 2025",
+    handle: "blokk-shop-partenaire-salon-vertical-pro-2025",
+    title: "Blokk Shop partenaire du salon Prolight+Sound 2025",
     excerpt:
-      "Retrouvez Rigging Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés et rencontres avec notre équipe technique.",
+      "Retrouvez Blokk Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés et rencontres avec notre équipe technique.",
     excerptHtml:
-      "<p>Retrouvez Rigging Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés et rencontres avec notre équipe technique.</p>",
+      "<p>Retrouvez Blokk Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés et rencontres avec notre équipe technique.</p>",
     content: "",
     contentHtml: `
       <h2>Prolight+Sound 2025</h2>
       <p>Le salon international Prolight+Sound se tient du 25 au 28 mars 2025 à Francfort. C'est le rendez-vous incontournable de l'industrie du spectacle, de l'événementiel et de l'installation.</p>
       <h2>Notre présence</h2>
-      <p>Cette année, Rigging Shop est partenaire officiel de l'espace Rigging & Trussing. Venez découvrir nos dernières références et échanger avec notre équipe technique sur le stand B42, Hall 12.0.</p>
+      <p>Cette année, Blokk Shop est partenaire officiel de l'espace Vertical Pro. Venez découvrir nos dernières références et échanger avec notre équipe technique sur le stand B42, Hall 12.0.</p>
       <h2>Au programme</h2>
       <ul>
         <li>Démonstrations live de nos solutions de levage</li>
@@ -418,9 +418,9 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Rigging Shop au salon Prolight+Sound 2025 | Rigging Shop",
+      title: "Blokk Shop au salon Prolight+Sound 2025 | Blokk Shop",
       description:
-        "Retrouvez Rigging Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés catalogue et rencontres.",
+        "Retrouvez Blokk Shop au salon Prolight+Sound de Francfort : démonstrations, nouveautés catalogue et rencontres.",
     },
     publishedAt: "2025-06-20T12:00:00Z",
     category: "Actualités",
@@ -454,7 +454,7 @@ export const MOCK_ARTICLES: Article[] = [
       height: 675,
     },
     seo: {
-      title: "Protection contre les arêtes vives en élingage | Rigging Shop",
+      title: "Protection contre les arêtes vives en élingage | Blokk Shop",
       description:
         "Protège-angles, manchons, gaines : protégez vos élingues des arêtes vives et prolongez leur durée de vie.",
     },
@@ -483,14 +483,14 @@ export const MOCK_ARTICLES: Article[] = [
     `,
     image: {
       url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80",
-      altText: "Nouveaux produits de levage et rigging",
+      altText: "Nouveaux produits d'escalade et EPI",
       width: 1200,
       height: 675,
     },
     seo: {
-      title: "Nouveautés catalogue printemps 2025 | Rigging Shop",
+      title: "Nouveautés catalogue printemps 2025 | Blokk Shop",
       description:
-        "Manilles Grade 100, élingues RFID, palans compacts : découvrez les nouveautés Rigging Shop printemps 2025.",
+        "Manilles Grade 100, élingues RFID, palans compacts : découvrez les nouveautés Blokk Shop printemps 2025.",
     },
     publishedAt: "2025-05-12T10:00:00Z",
     category: "Actualités",

@@ -48,7 +48,7 @@ export async function CategoriesGrid() {
               <h3 className="font-heading text-xl font-bold uppercase tracking-wide md:text-2xl">
                 {collection.title}
               </h3>
-              <span className="mt-1 inline-block border-b border-dark-900 pb-0.5 text-sm font-medium text-dark-600 transition-colors group-hover:border-yellow-electric group-hover:text-dark-900">
+              <span className="mt-1 inline-block border-b border-dark-900 pb-0.5 text-sm font-medium text-dark-600 transition-colors group-hover:border-accent group-hover:text-dark-900">
                 Voir la collection
               </span>
             </div>

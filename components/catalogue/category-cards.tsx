@@ -31,7 +31,7 @@ export async function CategoryCards() {
               <div className="h-full w-full bg-dark-800" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-            <span className="absolute inset-0 flex items-center justify-center text-center font-heading text-xl font-black uppercase tracking-wide text-yellow-electric drop-shadow-md md:text-2xl">
+            <span className="absolute inset-0 flex items-center justify-center text-center font-heading text-xl font-black uppercase tracking-wide text-accent drop-shadow-md md:text-2xl">
               {collection.title}
             </span>
           </Link>

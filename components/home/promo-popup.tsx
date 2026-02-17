@@ -4,7 +4,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'rigging-shop-promo-dismissed';
+const STORAGE_KEY = 'blokk-shop-promo-dismissed';
 
 export function PromoPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -68,7 +68,7 @@ export function PromoPopup() {
                 <XMarkIcon className="h-5 w-5" />
               </button>
 
-              <div className="mb-4 inline-block bg-yellow-electric px-3 py-1 text-sm font-bold uppercase tracking-wider text-dark-900">
+              <div className="mb-4 inline-block bg-accent px-3 py-1 text-sm font-bold uppercase tracking-wider text-dark-900">
                 Offre exclusive
               </div>
 
@@ -82,7 +82,7 @@ export function PromoPopup() {
               </p>
 
               {submitted ? (
-                <p className="mt-6 font-bold text-yellow-electric">
+                <p className="mt-6 font-bold text-accent">
                   Merci ! Vérifiez votre boîte mail.
                 </p>
               ) : (
@@ -94,11 +94,11 @@ export function PromoPopup() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="votre@email.com"
-                      className="flex-1 border border-dark-600 bg-dark-800 px-4 py-3 text-sm text-white placeholder:text-dark-500 focus:border-yellow-electric focus:outline-none"
+                      className="flex-1 border border-dark-600 bg-dark-800 px-4 py-3 text-sm text-white placeholder:text-dark-500 focus:border-accent focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="cursor-pointer bg-yellow-electric px-6 py-3 text-sm font-bold uppercase tracking-wide text-dark-900 transition-colors hover:bg-yellow-400"
+                      className="cursor-pointer bg-accent px-6 py-3 text-sm font-bold uppercase tracking-wide text-dark-900 transition-colors hover:bg-yellow-400"
                     >
                       S&apos;inscrire
                     </button>

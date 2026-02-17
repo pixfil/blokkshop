@@ -92,7 +92,7 @@ export function ActiveFilters() {
       {filters.map((f) => (
         <span
           key={`${f.key}-${f.value}`}
-          className="inline-flex items-center gap-1 rounded bg-yellow-electric px-2.5 py-1 text-xs font-semibold text-dark-900"
+          className="inline-flex items-center gap-1 rounded bg-accent px-2.5 py-1 text-xs font-semibold text-dark-900"
         >
           <span className="text-dark-900/60">{f.label} :</span> {f.displayValue}
           <button

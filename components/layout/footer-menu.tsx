@@ -19,7 +19,7 @@ export function FooterMenuItem({ item }: { item: Menu }) {
       <Link
         href={item.path}
         className={clsx(
-          "block p-2 text-lg underline-offset-4 hover:text-yellow-electric hover:underline md:inline-block md:text-sm",
+          "block p-2 text-lg underline-offset-4 hover:text-accent hover:underline md:inline-block md:text-sm",
           {
             "text-white": active,
           },

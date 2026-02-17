@@ -3,9 +3,9 @@ import { Breadcrumbs } from 'components/layout/breadcrumbs';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'À propos - Rigging Shop',
+  title: 'À propos - Blokk Shop',
   description:
-    'Découvrez Rigging Shop, votre spécialiste en matériel de rigging certifié pour le spectacle et l\'événementiel. Qualité, conformité et expertise technique.',
+    'Découvrez Blokk Shop, votre spécialiste en équipement d\'escalade, travail en hauteur et EPI. Petzl, Kong, Camp et les meilleures marques certifiées.',
 };
 
 export default function AboutPage() {
@@ -28,18 +28,18 @@ export default function AboutPage() {
               { label: 'À propos' },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Notre histoire
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold leading-[1.05] text-white md:text-7xl">
-            RIGGING<span className="text-yellow-electric"> SHOP</span>
+            BLOKK<span className="text-accent"> SHOP</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-dark-300">
-            Depuis 2023, votre partenaire rigging pour le spectacle et
-            l&apos;événementiel.
+            Votre partenaire équipement d&apos;escalade, travail en hauteur
+            et EPI certifié.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Mission - 2 columns */}
@@ -50,26 +50,26 @@ export default function AboutPage() {
               Notre mission
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-dark-900 md:text-5xl">
-              Équiper les pros
+              Équiper ceux
               <br />
-              du spectacle.
+              qui prennent de la hauteur.
             </h2>
             <p className="mt-6 max-w-md leading-relaxed text-dark-500">
-              Rigging Shop est né d&apos;un constat simple : les professionnels du
-              spectacle vivant et de l&apos;événementiel méritent un accès rapide
-              à du matériel de rigging certifié, au meilleur prix. Nous
-              sélectionnons rigoureusement chaque produit pour garantir conformité
-              et fiabilité.
+              Blokk Shop est né d&apos;une passion pour la verticalité. Grimpeurs,
+              cordistes, techniciens en hauteur : tous méritent un accès rapide
+              à du matériel certifié, au meilleur prix. Nous sélectionnons
+              rigoureusement chaque produit auprès des marques leaders : Petzl,
+              Kong, Camp, Beal, Singing Rock.
             </p>
             <ul className="mt-8 space-y-3">
               {[
-                'Matériel conforme aux normes européennes',
-                'Conseil technique personnalisé',
+                'Équipement conforme aux normes EN 362, EN 12492, EN 1891',
+                'Conseil technique par des grimpeurs passionnés',
                 'Livraison rapide sur toute la France',
                 'Service après-vente réactif',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-dark-600">
-                  <span className="mt-1 block h-2 w-2 shrink-0 bg-yellow-electric" />
+                  <span className="mt-1 block h-2 w-2 shrink-0 bg-accent" />
                   {item}
                 </li>
               ))}
@@ -79,14 +79,14 @@ export default function AboutPage() {
             <div className="absolute right-0 top-0 h-[70%] w-[65%] overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80"
-                alt="Matériel de rigging professionnel"
+                alt="Équipement d'escalade professionnel"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="absolute bottom-0 left-0 h-[55%] w-[55%] overflow-hidden border-4 border-yellow-electric">
+            <div className="absolute bottom-0 left-0 h-[55%] w-[55%] overflow-hidden border-4 border-accent">
               <img
                 src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=80"
-                alt="Équipement de levage"
+                alt="Baudrier et EPI"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -95,17 +95,17 @@ export default function AboutPage() {
       </section>
 
       {/* Chiffres clés - fond jaune */}
-      <section className="bg-yellow-electric">
+      <section className="bg-accent">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <p className="font-mono text-xs uppercase tracking-widest text-dark-600">
             En quelques chiffres
           </p>
           <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
             {[
-              { value: '500+', label: 'Produits référencés' },
-              { value: '1 200+', label: 'Clients professionnels' },
+              { value: '450+', label: 'Produits référencés' },
+              { value: '2 500+', label: 'Clients grimpeurs & pros' },
               { value: '100%', label: 'Produits certifiés' },
-              { value: '3+', label: "Ans d'expérience" },
+              { value: '10+', label: 'Marques partenaires' },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-heading text-4xl font-bold text-dark-900 md:text-6xl">
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-4 -right-4 h-24 w-24 bg-yellow-electric md:-bottom-6 md:-right-6 md:h-32 md:w-32" />
+            <div className="absolute -bottom-4 -right-4 h-24 w-24 bg-accent md:-bottom-6 md:-right-6 md:h-32 md:w-32" />
           </div>
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-dark-400">
@@ -145,8 +145,8 @@ export default function AboutPage() {
             <p className="mt-6 max-w-md leading-relaxed text-dark-500">
               Tous nos produits sont conformes aux directives européennes et
               disposent des certifications nécessaires : marquage CE, normes EN
-              1492, EN 13414, EN 818. Nous travaillons exclusivement avec des
-              fabricants reconnus du secteur.
+              362, EN 12492, EN 1891, EN 358. Nous travaillons exclusivement
+              avec des fabricants reconnus : Petzl, Kong, Camp, Beal.
             </p>
             <Link
               href="/certifications"
@@ -171,7 +171,7 @@ export default function AboutPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center bg-yellow-electric px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-yellow-hover"
+            className="inline-flex items-center bg-accent px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-accent-hover"
           >
             Nous contacter
           </Link>

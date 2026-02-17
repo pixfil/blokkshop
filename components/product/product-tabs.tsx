@@ -16,17 +16,17 @@ const PRODUCT_FAQ = [
   {
     question: "Vos produits sont-ils certifiés ?",
     answer:
-      "Oui, tous nos produits sont conformes aux directives européennes et disposent du marquage CE. Les élingues, manilles et accessoires de levage respectent les normes EN 1492, EN 13414 et EN 818.",
+      "Oui, tous nos produits sont conformes aux directives européennes et disposent du marquage CE. Les EPI contre les chutes de hauteur respectent les normes EN 362, EN 12492 et EN 1891.",
   },
   {
-    question: "Comment choisir la bonne CMU ?",
+    question: "Comment choisir le bon baudrier ?",
     answer:
-      "La Charge Maximale d'Utilisation (CMU) doit être supérieure au poids de la charge à lever, en tenant compte du coefficient de sécurité et de l'angle d'élingage. Notre équipe technique peut vous conseiller gratuitement.",
+      "Le choix dépend de votre activité : escalade sportive, grande voie, travail en hauteur ou via ferrata. Notre équipe technique peut vous conseiller gratuitement.",
   },
   {
-    question: "Proposez-vous des produits sur mesure ?",
+    question: "Proposez-vous du matériel sur mesure ?",
     answer:
-      "Oui, nous pouvons fournir des élingues et des accessoires sur mesure selon vos spécifications. Contactez notre équipe technique avec un cahier des charges pour un devis.",
+      "Nous proposons un large choix de tailles et configurations. Pour des besoins spécifiques, contactez notre équipe technique avec vos spécifications pour un devis.",
   },
 ];
 
@@ -86,7 +86,7 @@ const FULL_FAQ = [
       {
         question: "Fournissez-vous les certificats de conformité ?",
         answer:
-          "Oui, chaque produit de levage est livré avec son certificat de conformité et son PV d'essai.",
+          "Oui, chaque EPI est livré avec son certificat de conformité et sa notice d'utilisation.",
       },
     ],
   },
@@ -102,8 +102,7 @@ export function ProductTabs({
   const [faqOpen, setFaqOpen] = useState(false);
   const [livraisonOpen, setLivraisonOpen] = useState(false);
 
-  const hasCmu = metafields.some((m) => m.key === 'cmu');
-  const loadChart = hasCmu ? getChartForProduct(metafields) : null;
+  const loadChart = null; // Load charts not applicable for climbing/EPI products
 
   const tabs = [
     { name: "Description", id: "description" },
@@ -123,7 +122,7 @@ export function ProductTabs({
                 clsx(
                   "cursor-pointer border-0 bg-transparent px-4 py-3 text-sm font-medium outline-none ring-0 transition-colors",
                   selected
-                    ? "border-b-2 border-yellow-electric text-dark-900"
+                    ? "border-b-2 border-accent text-dark-900"
                     : "text-dark-400 hover:text-dark-900",
                 )
               }
@@ -166,7 +165,7 @@ export function ProductTabs({
               <Accordion items={PRODUCT_FAQ} />
               <button
                 onClick={() => setFaqOpen(true)}
-                className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-yellow-electric"
+                className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-accent"
               >
                 Voir toutes les questions
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -190,7 +189,7 @@ export function ProductTabs({
               </p>
               <button
                 onClick={() => setLivraisonOpen(true)}
-                className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-yellow-electric"
+                className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-dark-900 underline underline-offset-4 transition-colors hover:text-accent"
               >
                 Tout voir sur la livraison
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -205,7 +204,7 @@ export function ProductTabs({
         {FULL_FAQ.map((section) => (
           <div key={section.title} className="mb-8 last:mb-0">
             <div className="mb-4 flex items-center gap-2">
-              <div className="h-1 w-6 bg-yellow-electric" />
+              <div className="h-1 w-6 bg-accent" />
               <h3 className="text-base font-bold text-dark-900">{section.title}</h3>
             </div>
             <Accordion items={section.items} />
@@ -234,7 +233,7 @@ export function ProductTabs({
                 <div key={mode.title} className="rounded border border-neutral-200 p-4">
                   <div className="flex items-baseline justify-between">
                     <h4 className="font-bold text-dark-900">{mode.title}</h4>
-                    <span className="text-xs font-medium text-yellow-electric">{mode.delay}</span>
+                    <span className="text-xs font-medium text-accent">{mode.delay}</span>
                   </div>
                   <p className="mt-1 text-sm text-dark-500">{mode.desc}</p>
                 </div>

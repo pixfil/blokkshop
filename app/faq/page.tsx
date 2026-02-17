@@ -5,9 +5,9 @@ import { faqPageJsonLd } from 'lib/utils/seo';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'FAQ - Rigging Shop',
+  title: 'FAQ - Blokk Shop',
   description:
-    'Questions fréquentes sur les commandes, la livraison, les produits et les certifications chez Rigging Shop.',
+    'Questions fréquentes sur les commandes, la livraison, les produits et les certifications chez Blokk Shop.',
 };
 
 const faqSections = [
@@ -62,17 +62,17 @@ const faqSections = [
       {
         question: 'Vos produits sont-ils certifiés ?',
         answer:
-          'Oui, tous nos produits sont conformes aux directives européennes et disposent du marquage CE. Les élingues, manilles et accessoires de levage respectent les normes EN 1492, EN 13414 et EN 818.',
+          'Oui, tous nos produits sont conformes aux directives européennes et disposent du marquage CE. Les EPI contre les chutes de hauteur respectent les normes EN 362, EN 12492 et EN 1891.',
       },
       {
-        question: 'Proposez-vous des produits sur mesure ?',
+        question: 'Proposez-vous du matériel sur mesure ?',
         answer:
-          'Oui, nous pouvons fournir des élingues et des accessoires sur mesure selon vos spécifications. Contactez notre équipe technique avec un cahier des charges pour un devis.',
+          'Nous proposons un large choix de tailles et configurations. Pour des besoins spécifiques, contactez notre équipe technique avec vos spécifications pour un devis.',
       },
       {
-        question: 'Comment choisir la bonne CMU pour mon matériel ?',
+        question: 'Comment choisir le bon baudrier pour mon activité ?',
         answer:
-          'La Charge Maximale d\'Utilisation (CMU) doit être supérieure au poids de la charge à lever, en tenant compte du coefficient de sécurité et de l\'angle d\'élingage. Notre équipe technique peut vous conseiller gratuitement.',
+          'Le choix dépend de votre activité : escalade sportive, grande voie, travail en hauteur ou via ferrata. Les critères clés sont le confort, le nombre de points d\'attache et la norme applicable. Notre équipe technique peut vous conseiller gratuitement.',
       },
     ],
   },
@@ -87,12 +87,12 @@ const faqSections = [
       {
         question: 'Fournissez-vous les certificats de conformité ?',
         answer:
-          'Oui, chaque produit de levage est livré avec son certificat de conformité et son procès-verbal d\'essai. Ces documents sont également téléchargeables depuis votre espace client.',
+          'Oui, chaque EPI est livré avec son certificat de conformité et sa notice d\'utilisation. Ces documents sont également téléchargeables depuis votre espace client.',
       },
       {
-        question: 'À quelle fréquence faut-il contrôler le matériel de rigging ?',
+        question: 'À quelle fréquence faut-il contrôler les EPI contre les chutes de hauteur ?',
         answer:
-          'La réglementation impose un contrôle périodique tous les 12 mois pour les accessoires de levage. Nous recommandons une inspection visuelle avant chaque utilisation et un contrôle approfondi semestriel.',
+          'La réglementation impose un contrôle périodique tous les 12 mois pour les EPI contre les chutes de hauteur. Nous recommandons une inspection visuelle avant chaque utilisation et un contrôle approfondi semestriel.',
       },
     ],
   },
@@ -117,7 +117,7 @@ export default function FaqPage() {
               { label: 'FAQ' },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Questions fréquentes
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold text-white md:text-7xl">
@@ -127,7 +127,7 @@ export default function FaqPage() {
             Retrouvez les réponses aux questions les plus posées par nos clients.
           </p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* FAQ sections */}
@@ -136,7 +136,7 @@ export default function FaqPage() {
           {faqSections.map((section) => (
             <div key={section.title} className="mb-12 last:mb-0">
               <div className="mb-6 flex items-center gap-3">
-                <div className="h-1 w-8 bg-yellow-electric" />
+                <div className="h-1 w-8 bg-accent" />
                 <h2 className="font-heading text-2xl font-bold text-dark-900">
                   {section.title}
                 </h2>
@@ -148,7 +148,7 @@ export default function FaqPage() {
       </section>
 
       {/* CTA contact */}
-      <section className="bg-yellow-electric">
+      <section className="bg-accent">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-16 text-center md:py-20">
           <h2 className="font-heading text-3xl font-bold text-dark-900 md:text-4xl">
             Vous n&apos;avez pas trouvé votre réponse ?

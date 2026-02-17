@@ -141,8 +141,8 @@ export function OptionFilters({ options }: { options: OptionGroup[] }) {
                     className={clsx(
                       "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors",
                       selected
-                        ? "border-yellow-electric bg-yellow-electric font-bold text-dark-900"
-                        : "border-neutral-300 bg-white text-neutral-700 hover:border-yellow-electric",
+                        ? "border-accent bg-accent font-bold text-dark-900"
+                        : "border-neutral-300 bg-white text-neutral-700 hover:border-accent",
                     )}
                   >
                     {colorInfo && (
@@ -166,8 +166,8 @@ export function OptionFilters({ options }: { options: OptionGroup[] }) {
                   className={clsx(
                     "cursor-pointer rounded-lg border py-2 text-center text-xs font-medium transition-colors",
                     selected
-                      ? "border-yellow-electric bg-yellow-electric font-bold text-dark-900"
-                      : "border-neutral-300 bg-white text-neutral-700 hover:border-yellow-electric",
+                      ? "border-accent bg-accent font-bold text-dark-900"
+                      : "border-neutral-300 bg-white text-neutral-700 hover:border-accent",
                   )}
                 >
                   {value}

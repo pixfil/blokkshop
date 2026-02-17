@@ -5,24 +5,24 @@ import { useCallback, useEffect, useState } from "react";
 
 const slides = [
   {
-    image: "/images/hero/fond-rigging-01.jpg",
-    subtitle: "Équipement professionnel certifié",
-    title: "RIGGING",
-    description: "Élingues, manilles et accessoires certifiés.",
+    image: "/images/hero/fond-escalade-01.jpg",
+    subtitle: "Équipement certifié pour la verticalité",
+    title: "ESCALADE",
+    description: "Baudriers, mousquetons et cordes des meilleures marques.",
     cta: { label: "Voir le catalogue", href: "/catalogue" },
   },
   {
-    image: "/images/hero/fond-rigging-02.jpg",
-    subtitle: "Levage et manutention",
-    title: "LEVAGE",
-    description: "Moteurs, palans et solutions de levage professionnel.",
+    image: "/images/hero/fond-escalade-02.jpg",
+    subtitle: "Protection individuelle",
+    title: "EPI",
+    description: "Casques, harnais et systèmes antichute certifiés.",
     cta: { label: "Découvrir", href: "/catalogue" },
   },
   {
-    image: "/images/hero/fond-rigging-03.jpg",
-    subtitle: "Spectacle et événementiel",
-    title: "SCÈNE",
-    description: "Tout le matériel pour vos structures et installations.",
+    image: "/images/hero/fond-escalade-03.jpg",
+    subtitle: "Travail en hauteur",
+    title: "HAUTEUR",
+    description: "Tout l'équipement pour les cordistes et techniciens.",
     cta: { label: "Explorer", href: "/catalogue" },
   },
 ];
@@ -59,10 +59,10 @@ export function HeroSlider() {
           {/* Content */}
           <div className="relative z-10 flex h-full items-end pb-20 md:pb-28">
             <div className="mx-auto w-full max-w-7xl px-6">
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-yellow-electric sm:text-sm">
+              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent sm:text-sm">
                 {slide.subtitle}
               </p>
-              <h1 className="font-heading text-[4rem] font-bold leading-[0.9] tracking-tight text-yellow-electric sm:text-[6rem] md:text-[8rem] lg:text-[10rem]">
+              <h1 className="font-heading text-[4rem] font-bold leading-[0.9] tracking-tight text-accent sm:text-[6rem] md:text-[8rem] lg:text-[10rem]">
                 {slide.title}
               </h1>
               <p className="mt-4 max-w-md text-base text-dark-200 md:text-lg">
@@ -70,7 +70,7 @@ export function HeroSlider() {
               </p>
               <Link
                 href={slide.cta.href}
-                className="mt-6 inline-block border-b-2 border-white pb-1 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:border-yellow-electric hover:text-yellow-electric"
+                className="mt-6 inline-block border-b-2 border-white pb-1 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:border-accent hover:text-accent"
               >
                 {slide.cta.label}
               </Link>
@@ -87,7 +87,7 @@ export function HeroSlider() {
             onClick={() => setCurrent(i)}
             className={`h-3 w-3 rounded-full border-2 transition-all ${
               i === current
-                ? "border-yellow-electric bg-yellow-electric"
+                ? "border-accent bg-accent"
                 : "border-white/60 bg-transparent"
             }`}
             aria-label={`Slide ${i + 1}`}

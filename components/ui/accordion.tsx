@@ -31,7 +31,7 @@ function AccordionItem({
     <div>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-yellow-hover"
+        className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-accent-hover"
       >
         <span className="pr-4 font-heading text-base font-semibold md:text-lg">
           {question}

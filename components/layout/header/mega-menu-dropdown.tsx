@@ -5,22 +5,22 @@ import Link from "next/link";
 
 const PLACEHOLDER_CATEGORIES = [
   {
-    title: "Rigging",
-    handle: "rigging",
+    title: "Baudriers",
+    handle: "baudriers",
     path: "/catalogue",
-    img: "/images/hero/fond-rigging-01.jpg",
+    img: "/images/hero/fond-escalade-01.jpg",
   },
   {
-    title: "Levage",
-    handle: "levage",
+    title: "Cordes",
+    handle: "cordes",
     path: "/catalogue",
-    img: "/images/hero/fond-rigging-02.jpg",
+    img: "/images/hero/fond-escalade-02.jpg",
   },
   {
-    title: "Scène",
-    handle: "scene",
+    title: "Casques",
+    handle: "casques",
     path: "/catalogue",
-    img: "/images/hero/fond-rigging-03.jpg",
+    img: "/images/hero/fond-escalade-03.jpg",
   },
 ];
 
@@ -45,7 +45,7 @@ export function MegaMenuDropdown({
           title: c.title,
           handle: c.handle,
           path: c.path,
-          img: c.image?.url || "/images/hero/fond-rigging-01.jpg",
+          img: c.image?.url || "/images/hero/fond-escalade-01.jpg",
         }))
       : PLACEHOLDER_CATEGORIES;
 
@@ -57,7 +57,7 @@ export function MegaMenuDropdown({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="border-t-2 border-yellow-electric bg-white shadow-lg">
+      <div className="border-t-2 border-accent bg-white shadow-lg">
         <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
           <div className="flex gap-12">
             {/* Left: collection links in 2 columns */}
@@ -104,7 +104,7 @@ export function MegaMenuDropdown({
               </ul>
               <Link
                 href="/catalogue"
-                className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-dark-900 underline underline-offset-4 hover:text-yellow-electric"
+                className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-dark-900 underline underline-offset-4 hover:text-accent"
               >
                 Voir tout le catalogue &rarr;
               </Link>
@@ -126,7 +126,7 @@ export function MegaMenuDropdown({
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-dark-900/20 to-transparent" />
                   </div>
-                  <span className="absolute bottom-3 left-3 right-3 font-heading text-xs font-bold uppercase tracking-wider text-white group-hover:text-yellow-electric transition-colors">
+                  <span className="absolute bottom-3 left-3 right-3 font-heading text-xs font-bold uppercase tracking-wider text-white group-hover:text-accent transition-colors">
                     {cat.title}
                   </span>
                 </Link>

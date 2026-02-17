@@ -45,7 +45,7 @@ export default function PolitiqueConfidentialitePage() {
             <p>
               Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de
               rectification et de suppression de vos données personnelles.
-              Contactez-nous à contact@riggingshop.fr.
+              Contactez-nous à contact@blokk.shop.
             </p>
           </section>
         </div>

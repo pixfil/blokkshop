@@ -7,16 +7,23 @@ import { Suspense } from "react";
 
 export const metadata = {
   title: "Catalogue",
-  description: "Parcourir notre catalogue de matériel de levage et manutention.",
+  description: "Parcourir notre catalogue d'équipement d'escalade et EPI certifié.",
 };
 
-const RESERVED_PARAMS = new Set(["sort", "q", "availability"]);
+const RESERVED_PARAMS = new Set(["sort", "q", "availability", "brand", "priceMin", "priceMax"]);
 
 export default async function CataloguePage(props: {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const searchParams = await props.searchParams;
-  const { sort, q: searchValue, availability } = searchParams as {
+  const {
+    sort,
+    q: searchValue,
+    availability,
+    brand,
+    priceMin,
+    priceMax,
+  } = searchParams as {
     [key: string]: string;
   };
   const { sortKey, reverse } =
@@ -24,8 +31,28 @@ export default async function CataloguePage(props: {
 
   let products = await getProducts({ sortKey, reverse, query: searchValue });
 
+  // Filter by availability
   if (availability === "in-stock") {
     products = products.filter((p) => p.availableForSale);
+  }
+
+  // Filter by brand (from metafields)
+  if (brand) {
+    const brands = brand.split(",").filter(Boolean);
+    products = products.filter((p) => {
+      const brandMeta = p.metafields?.find((m) => m?.key === "marque");
+      return brandMeta?.value && brands.includes(brandMeta.value);
+    });
+  }
+
+  // Filter by price range
+  if (priceMin || priceMax) {
+    const min = priceMin ? parseFloat(priceMin) : 0;
+    const max = priceMax ? parseFloat(priceMax) : Infinity;
+    products = products.filter((p) => {
+      const price = parseFloat(p.priceRange.minVariantPrice.amount);
+      return price >= min && price <= max;
+    });
   }
 
   // Filter by dynamic options (Couleur, Taille, etc.)

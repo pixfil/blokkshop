@@ -4,7 +4,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Rigging Shop",
+    name: "Blokk Shop",
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     contactPoint: {
@@ -21,7 +21,7 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Rigging Shop",
+    name: "Blokk Shop",
     url: baseUrl,
     potentialAction: {
       "@type": "SearchAction",
@@ -127,11 +127,11 @@ export function blogPostingJsonLd({
     url,
     author: {
       "@type": "Organization",
-      name: "Rigging Shop",
+      name: "Blokk Shop",
     },
     publisher: {
       "@type": "Organization",
-      name: "Rigging Shop",
+      name: "Blokk Shop",
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/logo.png`,

@@ -105,8 +105,8 @@ export function VariantSelector({
                     className={clsx(
                       "relative h-8 w-8 cursor-pointer rounded-full border-2 transition duration-200",
                       {
-                        "ring-2 ring-yellow-electric ring-offset-2": isActive,
-                        "border-neutral-300 hover:ring-2 hover:ring-yellow-electric/50 hover:ring-offset-1":
+                        "ring-2 ring-accent ring-offset-2": isActive,
+                        "border-neutral-300 hover:ring-2 hover:ring-accent/50 hover:ring-offset-1":
                           !isActive && isAvailableForSale,
                         "cursor-not-allowed opacity-40": !isAvailableForSale,
                       },
@@ -134,9 +134,9 @@ export function VariantSelector({
                   className={clsx(
                     "flex min-w-[48px] cursor-pointer items-center justify-center rounded border px-2 py-1 text-sm",
                     {
-                      "cursor-default border-yellow-electric bg-yellow-electric font-bold text-dark-900":
+                      "cursor-default border-accent bg-accent font-bold text-dark-900":
                         isActive,
-                      "bg-neutral-100 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-yellow-electric":
+                      "bg-neutral-100 ring-1 ring-transparent transition duration-300 ease-in-out hover:ring-accent":
                         !isActive && isAvailableForSale,
                       "relative z-10 cursor-not-allowed overflow-hidden bg-neutral-100 text-neutral-500 ring-1 ring-neutral-300 before:absolute before:inset-x-0 before:-z-10 before:h-px before:-rotate-45 before:bg-neutral-300 before:transition-transform":
                         !isAvailableForSale,

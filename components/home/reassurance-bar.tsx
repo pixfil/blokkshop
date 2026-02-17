@@ -34,8 +34,8 @@ export function ReassuranceBar() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4">
         {items.map((item) => (
           <div key={item.title} className="flex flex-col items-center text-center">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-yellow-electric/30">
-              <item.icon className="h-7 w-7 text-yellow-electric" />
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-accent/30">
+              <item.icon className="h-7 w-7 text-accent" />
             </div>
             <p className="text-sm font-bold uppercase tracking-wide text-white">
               {item.title}

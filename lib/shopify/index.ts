@@ -69,6 +69,7 @@ import {
   ShopifyBlogArticlesOperation,
   ShopifyBlogArticleOperation,
   ShopifyPredictiveSearchOperation,
+  PaginatedProducts,
 } from "./types";
 
 const domain = process.env.SHOPIFY_STORE_DOMAIN
@@ -579,6 +580,40 @@ export async function getProducts({
   return reshapeProducts(removeEdgesAndNodes(res.body.data.products));
 }
 
+export async function getProductsPaginated({
+  query,
+  reverse,
+  sortKey,
+  first = 24,
+  after,
+}: {
+  query?: string;
+  reverse?: boolean;
+  sortKey?: string;
+  first?: number;
+  after?: string;
+}): Promise<PaginatedProducts> {
+  if (!endpoint) {
+    return { products: [], pageInfo: { hasNextPage: false, endCursor: null } };
+  }
+
+  const res = await shopifyFetch<ShopifyProductsOperation>({
+    query: getProductsQuery,
+    variables: {
+      query,
+      reverse,
+      sortKey,
+      first,
+      after,
+    },
+  });
+
+  return {
+    products: reshapeProducts(removeEdgesAndNodes(res.body.data.products)),
+    pageInfo: res.body.data.products.pageInfo || { hasNextPage: false, endCursor: null },
+  };
+}
+
 export async function predictiveSearch(
   query: string,
   limit: number = 5,
@@ -606,7 +641,7 @@ export async function getBlogArticles(
   cacheLife("days");
 
   // TODO: supprimer le fallback mock une fois le vrai blog Shopify configuré
-  // Le store démo n'a pas d'articles rigging, on force les mocks
+  // Le store démo n'a pas d'articles blog, on force les mocks
   if (!endpoint || blogHandle === "news") {
     return MOCK_ARTICLES;
   }

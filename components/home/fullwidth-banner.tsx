@@ -7,14 +7,14 @@ export function FullwidthBanner() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/hero/fond-rigging-03.jpg')",
+          backgroundImage: "url('/images/hero/fond-escalade-03.jpg')",
         }}
       />
       <div className="absolute inset-0 bg-dark-900/40" />
 
       {/* Content */}
       <div className="relative z-10 w-full px-6 pb-12 md:pb-16">
-        <h2 className="font-heading text-5xl font-bold text-yellow-electric sm:text-7xl md:text-8xl lg:text-9xl">
+        <h2 className="font-heading text-5xl font-bold text-accent sm:text-7xl md:text-8xl lg:text-9xl">
           SÉCURITÉ
         </h2>
         <p className="mt-2 max-w-md text-sm italic text-dark-200 md:text-base">
@@ -23,7 +23,7 @@ export function FullwidthBanner() {
         </p>
         <Link
           href="/catalogue"
-          className="mt-4 inline-block border-b border-white pb-0.5 text-sm font-medium text-white transition-colors hover:border-yellow-electric hover:text-yellow-electric"
+          className="mt-4 inline-block border-b border-white pb-0.5 text-sm font-medium text-white transition-colors hover:border-accent hover:text-accent"
         >
           Découvrir les produits
         </Link>

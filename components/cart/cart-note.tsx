@@ -31,7 +31,7 @@ export function CartNoteInput({ initialNote }: { initialNote?: string }) {
         onBlur={handleBlur}
         placeholder={strings.cartNotePlaceholder}
         rows={2}
-        className="w-full resize-none rounded border border-neutral-200 px-3 py-2 text-sm text-dark-900 placeholder:text-neutral-400 focus:border-yellow-electric focus:outline-none"
+        className="w-full resize-none rounded border border-neutral-200 px-3 py-2 text-sm text-dark-900 placeholder:text-neutral-400 focus:border-accent focus:outline-none"
       />
     </div>
   );

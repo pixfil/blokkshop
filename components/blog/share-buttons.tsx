@@ -30,7 +30,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-yellow-electric hover:text-dark-900"
+          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-accent hover:text-dark-900"
           aria-label="Partager sur Facebook"
         >
           <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -43,7 +43,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-yellow-electric hover:text-dark-900"
+          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-accent hover:text-dark-900"
           aria-label="Partager sur X"
         >
           <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -56,7 +56,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-yellow-electric hover:text-dark-900"
+          className="flex h-8 w-8 items-center justify-center border border-dark-200 bg-white text-dark-500 transition-colors hover:border-accent hover:text-dark-900"
           aria-label="Partager sur LinkedIn"
         >
           <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -67,7 +67,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
         {/* Copy link */}
         <button
           onClick={handleCopy}
-          className="flex h-8 items-center gap-1.5 border border-dark-200 bg-white px-2.5 text-xs text-dark-500 transition-colors hover:border-yellow-electric hover:text-dark-900"
+          className="flex h-8 items-center gap-1.5 border border-dark-200 bg-white px-2.5 text-xs text-dark-500 transition-colors hover:border-accent hover:text-dark-900"
           aria-label={strings.blogCopyLink}
         >
           {copied ? (

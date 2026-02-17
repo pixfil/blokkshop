@@ -13,7 +13,7 @@ export default function OpenCart({
   return (
     <div
       className={clsx(
-        "relative flex h-11 w-11 items-center justify-center transition-colors hover:text-yellow-electric",
+        "relative flex h-11 w-11 items-center justify-center transition-colors hover:text-accent",
         isSolid ? "text-dark-900" : "text-white",
       )}
     >
@@ -22,7 +22,7 @@ export default function OpenCart({
       />
 
       {quantity ? (
-        <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center bg-yellow-electric text-[10px] font-bold text-dark-900">
+        <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center bg-accent text-[10px] font-bold text-dark-900">
           {quantity}
         </div>
       ) : null}

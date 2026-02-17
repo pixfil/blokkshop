@@ -47,7 +47,7 @@ export function BlogSidebar({
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={strings.blogSearch}
-              className="w-full border border-dark-200 bg-white py-2.5 pl-10 pr-3 text-sm text-dark-900 placeholder:text-dark-400 focus:border-yellow-electric focus:outline-none"
+              className="w-full border border-dark-200 bg-white py-2.5 pl-10 pr-3 text-sm text-dark-900 placeholder:text-dark-400 focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -74,7 +74,7 @@ export function BlogSidebar({
                 className={clsx(
                   "flex w-full items-center justify-between px-2 py-1.5 text-left text-sm transition-colors",
                   !activeCategory
-                    ? "bg-yellow-electric/10 font-semibold text-dark-900"
+                    ? "bg-accent/10 font-semibold text-dark-900"
                     : "text-dark-500 hover:text-dark-900",
                 )}
               >
@@ -88,7 +88,7 @@ export function BlogSidebar({
                   className={clsx(
                     "flex w-full items-center justify-between px-2 py-1.5 text-left text-sm transition-colors",
                     activeCategory === cat.label
-                      ? "bg-yellow-electric/10 font-semibold text-dark-900"
+                      ? "bg-accent/10 font-semibold text-dark-900"
                       : "text-dark-500 hover:text-dark-900",
                   )}
                 >
@@ -122,7 +122,7 @@ export function BlogSidebar({
                 className={clsx(
                   "flex w-full items-center justify-between px-2 py-1.5 text-left text-sm transition-colors",
                   !activeDate
-                    ? "bg-yellow-electric/10 font-semibold text-dark-900"
+                    ? "bg-accent/10 font-semibold text-dark-900"
                     : "text-dark-500 hover:text-dark-900",
                 )}
               >
@@ -136,7 +136,7 @@ export function BlogSidebar({
                   className={clsx(
                     "w-full px-2 py-1.5 text-left text-sm transition-colors",
                     activeDate === df.value
-                      ? "bg-yellow-electric/10 font-semibold text-dark-900"
+                      ? "bg-accent/10 font-semibold text-dark-900"
                       : "text-dark-500 hover:text-dark-900",
                   )}
                 >

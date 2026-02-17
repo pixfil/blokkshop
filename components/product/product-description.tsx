@@ -24,7 +24,7 @@ export function ProductDescription({ product }: { product: Product }) {
           </p>
         ) : null}
         <div className="flex items-center gap-3">
-          <div className="rounded bg-yellow-electric px-3 py-1.5 text-sm font-semibold text-dark-900">
+          <div className="rounded bg-accent px-3 py-1.5 text-sm font-semibold text-dark-900">
             <Price
               amount={product.priceRange.maxVariantPrice.amount}
               currencyCode={product.priceRange.maxVariantPrice.currencyCode}

@@ -112,8 +112,8 @@ export function HeaderClient({
                 isSolid ? "text-dark-900" : "text-white"
               }`}
             >
-              RIGGING
-              <span className="text-yellow-electric">SHOP</span>
+              BLOKK
+              <span className="text-accent">SHOP</span>
             </span>
           </Link>
 
@@ -139,9 +139,9 @@ export function HeaderClient({
                     <Link
                       href={item.path}
                       prefetch={true}
-                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-yellow-electric hover:text-dark-900 ${
+                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-accent hover:text-dark-900 ${
                         isActive
-                          ? "bg-yellow-electric text-dark-900"
+                          ? "bg-accent text-dark-900"
                           : isSolid
                             ? "text-dark-700"
                             : "text-white/90"
@@ -152,9 +152,9 @@ export function HeaderClient({
                   ) : (
                     <button
                       type="button"
-                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-yellow-electric hover:text-dark-900 ${
+                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-accent hover:text-dark-900 ${
                         isActive
-                          ? "bg-yellow-electric text-dark-900"
+                          ? "bg-accent text-dark-900"
                           : isSolid
                             ? "text-dark-700"
                             : "text-white/90"
@@ -189,7 +189,7 @@ export function HeaderClient({
             <a
               href={accountUrl}
               aria-label="Mon compte"
-              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-yellow-electric hover:text-dark-900 ${
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-accent hover:text-dark-900 ${
                 isSolid ? "text-dark-900" : "text-white"
               }`}
             >
@@ -221,14 +221,14 @@ export function HeaderClient({
               onMouseEnter={() => setHoveredMenu(item.id)}
               onMouseLeave={closeMenu}
             >
-              <div className="border-t-2 border-yellow-electric bg-white shadow-lg">
+              <div className="border-t-2 border-accent bg-white shadow-lg">
                 <div className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
                   <h3 className="mb-1 font-heading text-lg font-bold text-dark-900">
                     {item.title}
                   </h3>
                   <p className="mb-5 text-sm text-dark-500">
                     {item.id === "histoire"
-                      ? "Apprenez-en plus sur Rigging Shop"
+                      ? "Apprenez-en plus sur Blokk Shop"
                       : "Tout ce qu'il faut savoir avant de commander"}
                   </p>
                   <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -237,9 +237,9 @@ export function HeaderClient({
                         key={child.path}
                         href={child.path}
                         prefetch={true}
-                        className="group rounded-lg border border-dark-100 p-5 transition-colors hover:border-yellow-electric hover:bg-yellow-electric/5"
+                        className="group rounded-lg border border-dark-100 p-5 transition-colors hover:border-accent hover:bg-accent/5"
                       >
-                        <span className="font-heading text-sm font-bold uppercase tracking-wider text-dark-900 group-hover:text-yellow-electric">
+                        <span className="font-heading text-sm font-bold uppercase tracking-wider text-dark-900 group-hover:text-accent">
                           {child.title}
                         </span>
                         <span className="mt-1 block text-sm text-dark-500">

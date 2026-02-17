@@ -8,9 +8,9 @@ import {
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Livraison & Retours - Rigging Shop',
+  title: 'Livraison & Retours - Blokk Shop',
   description:
-    'Informations sur la livraison, les délais, les tarifs et la politique de retours de Rigging Shop.',
+    'Informations sur la livraison, les délais, les tarifs et la politique de retours de Blokk Shop.',
 };
 
 export default function LivraisonPage() {
@@ -26,16 +26,16 @@ export default function LivraisonPage() {
               { label: 'Livraison & Retours' },
             ]}
           />
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-yellow-electric">
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-accent">
             Informations pratiques
           </p>
           <h1 className="mt-4 font-heading text-5xl font-bold text-white md:text-7xl">
-            LIVRAISON<span className="text-yellow-electric"> &</span>
+            LIVRAISON<span className="text-accent"> &</span>
             <br />
             RETOURS
           </h1>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-yellow-electric" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent" />
       </section>
 
       {/* Modes de livraison - grille 3 colonnes */}
@@ -70,13 +70,13 @@ export default function LivraisonPage() {
             ].map((mode) => (
               <div
                 key={mode.title}
-                className="border border-neutral-200 p-8 transition-colors hover:border-yellow-electric"
+                className="border border-neutral-200 p-8 transition-colors hover:border-accent"
               >
                 <mode.icon className="h-8 w-8 text-dark-900" />
                 <h3 className="mt-4 font-heading text-xl font-bold text-dark-900">
                   {mode.title}
                 </h3>
-                <p className="mt-1 font-mono text-sm text-yellow-hover">
+                <p className="mt-1 font-mono text-sm text-accent-hover">
                   {mode.delay}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-dark-500">
@@ -89,7 +89,7 @@ export default function LivraisonPage() {
       </section>
 
       {/* Tarifs - fond jaune */}
-      <section className="bg-yellow-electric">
+      <section className="bg-accent">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <p className="font-mono text-xs uppercase tracking-widest text-dark-600">
             Grille tarifaire
@@ -113,7 +113,7 @@ export default function LivraisonPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-dark-900/10">
-                <tr className="bg-yellow-light/50">
+                <tr className="bg-accent-light/50">
                   <td className="px-6 py-4 font-medium text-dark-900">
                     Moins de 150&#8239;&#8364; HT
                   </td>
@@ -127,7 +127,7 @@ export default function LivraisonPage() {
                   <td className="px-6 py-4 text-dark-700">5,90&#8239;&#8364;</td>
                   <td className="px-6 py-4 text-dark-700">14,90&#8239;&#8364;</td>
                 </tr>
-                <tr className="bg-yellow-light/50">
+                <tr className="bg-accent-light/50">
                   <td className="px-6 py-4 font-medium text-dark-900">
                     Plus de 500&#8239;&#8364; HT
                   </td>
@@ -170,7 +170,7 @@ export default function LivraisonPage() {
               },
             ].map((item) => (
               <div key={item.title}>
-                <div className="mb-4 h-1 w-12 bg-yellow-electric" />
+                <div className="mb-4 h-1 w-12 bg-accent" />
                 <h3 className="font-heading text-lg font-bold text-dark-900">
                   {item.title}
                 </h3>
@@ -196,7 +196,7 @@ export default function LivraisonPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center bg-yellow-electric px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-yellow-hover"
+            className="inline-flex items-center bg-accent px-8 py-4 text-sm font-bold uppercase tracking-wider text-dark-900 transition-all hover:bg-accent-hover"
           >
             Nous contacter
           </Link>
