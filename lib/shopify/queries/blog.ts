@@ -21,7 +21,6 @@ export const getBlogArticlesQuery = /* GraphQL */ `
               ...seo
             }
             publishedAt
-            updatedAt
           }
         }
       }
@@ -49,8 +48,7 @@ export const getBlogArticleQuery = /* GraphQL */ `
           ...seo
         }
         publishedAt
-        updatedAt
-      }
+}
     }
   }
   ${imageFragment}

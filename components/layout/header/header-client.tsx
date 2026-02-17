@@ -64,16 +64,16 @@ export function HeaderClient({
   products?: Product[];
 }) {
   const pathname = usePathname();
-  const isHomepage = pathname === "/";
+  const hasHero = ["/", "/about", "/certifications", "/livraison", "/faq", "/contact", "/blog"].includes(pathname) || pathname.startsWith("/blog/");
   const [scrolled, setScrolled] = useState(false);
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const [navHovered, setNavHovered] = useState(false);
 
   const menuOpen = hoveredMenu !== null;
-  const isSolid = !isHomepage || scrolled || navHovered || menuOpen;
+  const isSolid = !hasHero || scrolled || navHovered || menuOpen;
 
   useEffect(() => {
-    if (!isHomepage) return;
+    if (!hasHero) return;
 
     const onScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -82,7 +82,7 @@ export function HeaderClient({
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHomepage]);
+  }, [hasHero]);
 
   const closeMenu = useCallback(() => setHoveredMenu(null), []);
 

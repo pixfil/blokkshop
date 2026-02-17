@@ -17,7 +17,7 @@ export async function generateMetadata(props: {
     description: page.seo?.description || page.bodySummary,
     openGraph: {
       publishedTime: page.createdAt,
-      modifiedTime: page.updatedAt,
+      modifiedTime: page.createdAt,
       type: "article",
     },
   };
@@ -43,7 +43,7 @@ export default async function Page(props: {
             month: "long",
             day: "numeric",
           },
-        ).format(new Date(page.updatedAt))}.`}
+        ).format(new Date(page.createdAt))}.`}
       </p>
     </div>
   );

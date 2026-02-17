@@ -35,6 +35,7 @@ import {
   getBlogArticlesQuery,
   getBlogArticleQuery,
 } from "./queries/blog";
+import { MOCK_ARTICLES } from "lib/mock/blog-articles";
 import {
   Cart,
   Collection,
@@ -380,7 +381,6 @@ export async function getCollections(): Promise<Collection[]> {
           description: "All products",
         },
         path: "/catalogue",
-        updatedAt: new Date().toISOString(),
       },
     ];
   }
@@ -399,7 +399,6 @@ export async function getCollections(): Promise<Collection[]> {
         description: "Tous les produits",
       },
       path: "/catalogue",
-      updatedAt: new Date().toISOString(),
     },
     // Filter out the `hidden` collections.
     // Collections that start with `hidden-*` need to be hidden on the search page.
@@ -562,8 +561,10 @@ export async function getBlogArticles(
   "use cache";
   cacheLife("days");
 
-  if (!endpoint) {
-    return [];
+  // TODO: supprimer le fallback mock une fois le vrai blog Shopify configuré
+  // Le store démo n'a pas d'articles rigging, on force les mocks
+  if (!endpoint || blogHandle === "news") {
+    return MOCK_ARTICLES;
   }
 
   const res = await shopifyFetch<ShopifyBlogArticlesOperation>({
@@ -585,8 +586,9 @@ export async function getBlogArticle(
   "use cache";
   cacheLife("days");
 
-  if (!endpoint) {
-    return undefined;
+  // TODO: supprimer le fallback mock une fois le vrai blog Shopify configuré
+  if (!endpoint || blogHandle === "news") {
+    return MOCK_ARTICLES.find((a) => a.handle === articleHandle);
   }
 
   const res = await shopifyFetch<ShopifyBlogArticleOperation>({

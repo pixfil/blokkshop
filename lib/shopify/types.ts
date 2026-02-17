@@ -65,7 +65,7 @@ export type Page = {
   bodySummary: string;
   seo?: SEO;
   createdAt: string;
-  updatedAt: string;
+
 };
 
 export type Product = Omit<ShopifyProduct, "variants" | "images"> & {
@@ -109,8 +109,17 @@ export type Article = {
   image?: Image;
   seo: SEO;
   publishedAt: string;
-  updatedAt: string;
+  category?: string;
+  tags?: string[];
 };
+
+export const BLOG_CATEGORIES = [
+  "Guides techniques",
+  "Normes & Certifications",
+  "Sécurité",
+  "Matériel",
+  "Actualités",
+] as const;
 
 export type SEO = {
   title: string;
@@ -135,7 +144,7 @@ export type ShopifyCollection = {
   description: string;
   image?: Image;
   seo: SEO;
-  updatedAt: string;
+
 };
 
 export type ShopifyProduct = {
@@ -155,7 +164,7 @@ export type ShopifyProduct = {
   images: Connection<Image>;
   seo: SEO;
   tags: string[];
-  updatedAt: string;
+
   metafields: (Metafield | null)[];
 };
 
@@ -306,7 +315,7 @@ export type ShopifyArticle = {
   image?: Image;
   seo: SEO;
   publishedAt: string;
-  updatedAt: string;
+
 };
 
 export type ShopifyBlogArticlesOperation = {

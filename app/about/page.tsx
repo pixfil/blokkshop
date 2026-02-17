@@ -21,7 +21,7 @@ export default function AboutPage() {
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/70 to-transparent" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:py-28">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:pb-28 md:pt-48">
           <Breadcrumbs
             items={[
               { label: 'Accueil', href: '/' },

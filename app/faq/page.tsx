@@ -103,7 +103,7 @@ export default function FaqPage() {
       {/* Hero compact */}
       <section className="relative flex min-h-[40vh] items-center overflow-hidden bg-dark-900">
         <div className="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:py-28">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:pb-28 md:pt-48">
           <Breadcrumbs
             items={[
               { label: 'Accueil', href: '/' },

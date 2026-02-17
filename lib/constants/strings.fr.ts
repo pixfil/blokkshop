@@ -53,6 +53,26 @@ export const strings = {
   limitedStock: "Stock limité",
   unavailable: "Indisponible",
 
+  // Blog
+  blogTitle: "LES ACTUS",
+  blogSubtitle: "Actualités & Conseils",
+  blogDescription: "Guides techniques, nouveautés produits et actualités du secteur.",
+  blogSearch: "Rechercher un article...",
+  blogAllCategories: "Toutes les catégories",
+  blogAllDates: "Toutes les dates",
+  blogNoResults: "Aucun article ne correspond à vos critères.",
+  blogReadMore: "Lire la suite",
+  blogRelated: "À lire aussi",
+  blogRelatedSubtitle: "Continuer la lecture",
+  blogShare: "Partager",
+  blogCopyLink: "Copier le lien",
+  blogLinkCopied: "Lien copié !",
+  blogCategories: "Catégories",
+  blogArchives: "Archives",
+  blogArticles: (count: number) => `${count} article${count > 1 ? "s" : ""}`,
+  blogActiveFilters: "Filtres actifs",
+  blogClearFilter: "Supprimer le filtre",
+
   // Accessibility
   previousImage: "Image précédente",
   nextImage: "Image suivante",
