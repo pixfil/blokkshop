@@ -107,7 +107,7 @@ export function Gallery({
     imageIndex === 0 ? galleryItems.length - 1 : imageIndex - 1;
 
   const buttonClassName =
-    "h-full px-6 transition-all ease-in-out hover:scale-110 hover:text-black flex items-center justify-center";
+    "h-full px-6 cursor-pointer transition-all ease-in-out hover:scale-110 hover:text-black flex items-center justify-center";
 
   const currentItem = galleryItems[imageIndex];
 
@@ -125,7 +125,7 @@ export function Gallery({
                   <button
                     formAction={() => updateImage(index.toString())}
                     aria-label="Sélectionner l'image"
-                    className="h-full w-full"
+                    className="h-full w-full cursor-pointer"
                   >
                     <GridTileImage
                       alt={item.altText}
