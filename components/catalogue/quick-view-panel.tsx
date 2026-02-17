@@ -31,11 +31,21 @@ function AddToCartButton() {
       disabled={pending}
       className="group relative flex w-full cursor-pointer items-center justify-center rounded bg-yellow-electric p-4 font-medium tracking-wide text-dark-900 transition-all hover:brightness-105 disabled:opacity-80"
     >
-      <div className="absolute left-0 ml-4">
-        <PlusIcon className="h-5" />
-      </div>
-      Ajouter au panier
-      <ArrowRightIcon className="ml-2 h-4 w-4 translate-x-0 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
+      {pending ? (
+        <span className="flex items-center gap-1">
+          <span className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-dark-900 [animation-delay:-0.3s] [animation-duration:0.6s]" />
+          <span className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-dark-900 [animation-delay:-0.15s] [animation-duration:0.6s]" />
+          <span className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-dark-900 [animation-duration:0.6s]" />
+        </span>
+      ) : (
+        <>
+          <div className="absolute left-0 ml-4">
+            <PlusIcon className="h-5" />
+          </div>
+          Ajouter au panier
+          <ArrowRightIcon className="ml-2 h-4 w-4 translate-x-0 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
+        </>
+      )}
     </button>
   );
 }
