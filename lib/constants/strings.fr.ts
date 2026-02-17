@@ -73,6 +73,13 @@ export const strings = {
   blogActiveFilters: "Filtres actifs",
   blogClearFilter: "Supprimer le filtre",
 
+  // Search overlay
+  searchPopular: "Recherches populaires",
+  searchViewAll: "Voir tous les résultats",
+  searchNoResults: "Aucun résultat trouvé",
+  searchCategories: "Catégories",
+  searchLoading: "Recherche en cours...",
+
   // Accessibility
   previousImage: "Image précédente",
   nextImage: "Image suivante",
