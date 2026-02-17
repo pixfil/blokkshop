@@ -7,9 +7,7 @@ export function FullwidthBanner() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1920&q=80')",
-          filter: "grayscale(100%)",
+          backgroundImage: "url('/images/hero/fond-rigging-03.jpg')",
         }}
       />
       <div className="absolute inset-0 bg-dark-900/40" />

@@ -34,15 +34,15 @@ export function StorySection() {
         <div className="relative h-[400px] md:h-[500px]">
           <div className="absolute right-0 top-0 h-[70%] w-[60%] overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80"
+              src="/images/hero/fond-rigging-02.jpg"
               alt="Matériel de rigging"
               className="h-full w-full object-cover"
             />
           </div>
           <div className="absolute bottom-0 left-0 h-[55%] w-[55%] overflow-hidden border-4 border-yellow-electric">
             <img
-              src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80"
-              alt="Espace de travail"
+              src="/images/hero/fond-rigging-01.jpg"
+              alt="Structure scénique"
               className="h-full w-full object-cover"
             />
           </div>

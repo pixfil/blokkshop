@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Price from "components/price";
 import { useDragScroll } from "lib/hooks/use-drag-scroll";
-import clsx from "clsx";
 
 type CarouselProduct = {
   handle: string;
@@ -22,7 +21,7 @@ export function ProductCarousel({
 }: {
   products: CarouselProduct[];
 }) {
-  const { ref: scrollRef, isDragging, handlers } = useDragScroll<HTMLDivElement>();
+  const { ref: scrollRef, handlers } = useDragScroll<HTMLDivElement>();
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -81,10 +80,7 @@ export function ProductCarousel({
       <div
         ref={scrollRef}
         {...handlers}
-        className={clsx(
-          "flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-4 scrollbar-hide md:gap-6",
-          isDragging ? "cursor-grabbing [&_a]:pointer-events-none" : "cursor-grab",
-        )}
+        className="flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-4 scrollbar-hide md:gap-6"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {products.map((product) => (

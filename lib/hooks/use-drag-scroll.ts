@@ -1,52 +1,126 @@
 "use client";
 
-import { useRef, useCallback, useEffect, useState } from "react";
+import { useRef, useCallback, useEffect } from "react";
+
+const FRICTION = 0.92;
+const MIN_VELOCITY = 0.5;
 
 export function useDragScroll<T extends HTMLElement = HTMLElement>() {
   const ref = useRef<T>(null);
-  const [isDragging, setIsDragging] = useState(false);
 
-  // Track drag state in refs to avoid stale closures
   const isDown = useRef(false);
   const startX = useRef(0);
-  const scrollLeft = useRef(0);
+  const scrollLeftStart = useRef(0);
   const hasMoved = useRef(false);
+  const lastX = useRef(0);
+  const lastTime = useRef(0);
+  const velocity = useRef(0);
+  const rafId = useRef<number | null>(null);
 
-  const onMouseDown = useCallback((e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    isDown.current = true;
-    hasMoved.current = false;
-    startX.current = e.pageX - el.offsetLeft;
-    scrollLeft.current = el.scrollLeft;
-    setIsDragging(false);
+  const savedScrollBehavior = useRef("");
+  const savedScrollSnap = useRef("");
+
+  const cancelMomentum = useCallback(() => {
+    if (rafId.current !== null) {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = null;
+    }
   }, []);
 
-  const onMouseMove = useCallback((e: React.MouseEvent) => {
+  const restoreStyles = useCallback((el: HTMLElement) => {
+    el.style.scrollBehavior = savedScrollBehavior.current;
+    el.style.scrollSnapType = savedScrollSnap.current;
+  }, []);
+
+  const startMomentum = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const tick = () => {
+      velocity.current *= FRICTION;
+      if (Math.abs(velocity.current) < MIN_VELOCITY) {
+        restoreStyles(el);
+        el.classList.remove("is-dragging");
+        rafId.current = null;
+        return;
+      }
+      el.scrollLeft -= velocity.current;
+      rafId.current = requestAnimationFrame(tick);
+    };
+
+    rafId.current = requestAnimationFrame(tick);
+  }, [restoreStyles]);
+
+  const onPointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      // Only handle mouse/pen — let touch use native scroll (smoother)
+      if (e.pointerType === "touch") return;
+
+      const el = ref.current;
+      if (!el) return;
+
+      // Capture all pointer events on this element
+      el.setPointerCapture(e.pointerId);
+      cancelMomentum();
+
+      isDown.current = true;
+      hasMoved.current = false;
+      startX.current = e.clientX;
+      scrollLeftStart.current = el.scrollLeft;
+      lastX.current = e.clientX;
+      lastTime.current = Date.now();
+      velocity.current = 0;
+
+      savedScrollBehavior.current = el.style.scrollBehavior;
+      savedScrollSnap.current = el.style.scrollSnapType;
+      el.style.scrollBehavior = "auto";
+      el.style.scrollSnapType = "none";
+    },
+    [cancelMomentum],
+  );
+
+  const onPointerMove = useCallback((e: React.PointerEvent) => {
     if (!isDown.current) return;
+    e.preventDefault();
+
     const el = ref.current;
     if (!el) return;
-    e.preventDefault();
-    const x = e.pageX - el.offsetLeft;
-    const walk = (x - startX.current) * 1.5;
-    if (Math.abs(walk) > 3) {
+
+    const now = Date.now();
+    const walk = e.clientX - startX.current;
+
+    if (Math.abs(walk) > 3 && !hasMoved.current) {
       hasMoved.current = true;
-      setIsDragging(true);
+      el.classList.add("is-dragging");
     }
-    el.scrollLeft = scrollLeft.current - walk;
+
+    const dt = now - lastTime.current;
+    if (dt > 0) {
+      velocity.current = ((e.clientX - lastX.current) / dt) * 16;
+    }
+    lastX.current = e.clientX;
+    lastTime.current = now;
+
+    el.scrollLeft = scrollLeftStart.current - walk;
   }, []);
 
-  const onMouseUpOrLeave = useCallback(() => {
+  const onPointerUp = useCallback(() => {
+    if (!isDown.current) return;
     isDown.current = false;
-    // Small delay so click events on children are suppressed during drag
-    if (hasMoved.current) {
-      setTimeout(() => setIsDragging(false), 50);
-    } else {
-      setIsDragging(false);
-    }
-  }, []);
 
-  // Block click on links while dragging
+    const el = ref.current;
+    if (!el) return;
+
+    if (hasMoved.current && Math.abs(velocity.current) > MIN_VELOCITY) {
+      startMomentum();
+    } else {
+      restoreStyles(el);
+      if (hasMoved.current) {
+        setTimeout(() => el.classList.remove("is-dragging"), 50);
+      }
+    }
+  }, [startMomentum, restoreStyles]);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -58,15 +132,17 @@ export function useDragScroll<T extends HTMLElement = HTMLElement>() {
       }
     }
     el.addEventListener("click", blockClick, true);
-    return () => el.removeEventListener("click", blockClick, true);
-  }, []);
+    return () => {
+      el.removeEventListener("click", blockClick, true);
+      cancelMomentum();
+    };
+  }, [cancelMomentum]);
 
   const handlers = {
-    onMouseDown,
-    onMouseMove,
-    onMouseUp: onMouseUpOrLeave,
-    onMouseLeave: onMouseUpOrLeave,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
   };
 
-  return { ref, isDragging, handlers };
+  return { ref, handlers };
 }

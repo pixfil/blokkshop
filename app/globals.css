@@ -87,3 +87,12 @@ details[open] > summary svg {
   -webkit-text-stroke: 2px #D4D4D4;
   color: transparent;
 }
+
+/* Drag-to-scroll active state */
+.is-dragging {
+  cursor: grabbing !important;
+}
+.is-dragging a,
+.is-dragging button {
+  pointer-events: none !important;
+}
