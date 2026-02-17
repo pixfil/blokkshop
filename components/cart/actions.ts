@@ -7,6 +7,7 @@ import {
   getCart,
   removeFromCart,
   updateCart,
+  updateCartNote,
 } from "lib/shopify";
 import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
@@ -98,6 +99,15 @@ export async function updateItemQuantity(
 export async function redirectToCheckout() {
   let cart = await getCart();
   redirect(cart!.checkoutUrl);
+}
+
+export async function saveCartNote(note: string) {
+  try {
+    await updateCartNote(note);
+    updateTag(TAGS.cart);
+  } catch (e) {
+    return "Error saving cart note";
+  }
 }
 
 export async function createCartAndSetCookie() {

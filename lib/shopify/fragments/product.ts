@@ -30,6 +30,7 @@ const productFragment = /* GraphQL */ `
           id
           title
           availableForSale
+          quantityAvailable
           selectedOptions {
             name
             value
@@ -48,6 +49,49 @@ const productFragment = /* GraphQL */ `
       edges {
         node {
           ...image
+        }
+      }
+    }
+    media(first: 20) {
+      edges {
+        node {
+          mediaContentType
+          alt
+          ... on Video {
+            id
+            sources {
+              url
+              mimeType
+              width
+              height
+            }
+            previewImage {
+              url
+              altText
+              width
+              height
+            }
+          }
+          ... on ExternalVideo {
+            id
+            host
+            originUrl
+            previewImage {
+              url
+              altText
+              width
+              height
+            }
+          }
+          ... on MediaImage {
+            id
+            image {
+              url
+              altText
+              width
+              height
+            }
+          }
         }
       }
     }

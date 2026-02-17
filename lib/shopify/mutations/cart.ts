@@ -43,3 +43,14 @@ export const removeFromCartMutation = /* GraphQL */ `
   }
   ${cartFragment}
 `;
+
+export const cartNoteUpdateMutation = /* GraphQL */ `
+  mutation cartNoteUpdate($cartId: ID!, $note: String!) {
+    cartNoteUpdate(cartId: $cartId, note: $note) {
+      cart {
+        ...cart
+      }
+    }
+  }
+  ${cartFragment}
+`;

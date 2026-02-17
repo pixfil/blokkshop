@@ -10,6 +10,7 @@ export type Edge<T> = {
 
 export type Cart = Omit<ShopifyCart, "lines"> & {
   lines: CartItem[];
+  note?: string;
 };
 
 export type CartProduct = {
@@ -68,9 +69,10 @@ export type Page = {
 
 };
 
-export type Product = Omit<ShopifyProduct, "variants" | "images"> & {
+export type Product = Omit<ShopifyProduct, "variants" | "images" | "media"> & {
   variants: ProductVariant[];
   images: Image[];
+  media: MediaItem[];
   metafields: Metafield[];
 };
 
@@ -84,6 +86,7 @@ export type ProductVariant = {
   id: string;
   title: string;
   availableForSale: boolean;
+  quantityAvailable?: number;
   selectedOptions: {
     name: string;
     value: string;
@@ -121,6 +124,28 @@ export const BLOG_CATEGORIES = [
   "Actualités",
 ] as const;
 
+export type VideoSource = {
+  url: string;
+  mimeType: string;
+  width: number;
+  height: number;
+};
+
+export type MediaItem = {
+  mediaContentType: 'IMAGE' | 'VIDEO' | 'EXTERNAL_VIDEO';
+  alt?: string;
+  id?: string;
+  // Video
+  sources?: VideoSource[];
+  // ExternalVideo
+  host?: string;
+  originUrl?: string;
+  // Shared
+  previewImage?: Image;
+  // MediaImage
+  image?: Image;
+};
+
 export type SEO = {
   title: string;
   description: string;
@@ -129,6 +154,7 @@ export type SEO = {
 export type ShopifyCart = {
   id: string | undefined;
   checkoutUrl: string;
+  note?: string;
   cost: {
     subtotalAmount: Money;
     totalAmount: Money;
@@ -164,7 +190,7 @@ export type ShopifyProduct = {
   images: Connection<Image>;
   seo: SEO;
   tags: string[];
-
+  media: Connection<MediaItem>;
   metafields: (Metafield | null)[];
 };
 
@@ -224,6 +250,18 @@ export type ShopifyUpdateCartOperation = {
   };
 };
 
+export type ShopifyCartNoteUpdateOperation = {
+  data: {
+    cartNoteUpdate: {
+      cart: ShopifyCart;
+    };
+  };
+  variables: {
+    cartId: string;
+    note: string;
+  };
+};
+
 export type ShopifyCollectionOperation = {
   data: {
     collection: ShopifyCollection;
@@ -233,16 +271,33 @@ export type ShopifyCollectionOperation = {
   };
 };
 
+export type ShopifyFilterValue = {
+  id: string;
+  label: string;
+  count: number;
+  input: string;
+};
+
+export type ShopifyFilter = {
+  id: string;
+  label: string;
+  type: string;
+  values: ShopifyFilterValue[];
+};
+
 export type ShopifyCollectionProductsOperation = {
   data: {
     collection: {
-      products: Connection<ShopifyProduct>;
+      products: Connection<ShopifyProduct> & {
+        filters?: ShopifyFilter[];
+      };
     };
   };
   variables: {
     handle: string;
     reverse?: boolean;
     sortKey?: string;
+    filters?: Record<string, unknown>[];
   };
 };
 
@@ -327,6 +382,44 @@ export type ShopifyBlogArticlesOperation = {
   variables: {
     handle: string;
     first?: number;
+  };
+};
+
+export type PredictiveSearchResult = {
+  products: {
+    id: string;
+    handle: string;
+    title: string;
+    featuredImage?: Image;
+    priceRange: {
+      minVariantPrice: Money;
+    };
+  }[];
+  collections: {
+    id: string;
+    handle: string;
+    title: string;
+    image?: Image;
+  }[];
+  articles: {
+    id: string;
+    handle: string;
+    title: string;
+    image?: Image;
+    blog: {
+      handle: string;
+    };
+  }[];
+};
+
+export type ShopifyPredictiveSearchOperation = {
+  data: {
+    predictiveSearch: PredictiveSearchResult;
+  };
+  variables: {
+    query: string;
+    limit: number;
+    types?: string[];
   };
 };
 

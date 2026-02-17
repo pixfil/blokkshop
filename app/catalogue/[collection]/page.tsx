@@ -37,11 +37,12 @@ export default async function CategoryPage(props: {
   const { sortKey, reverse } =
     sorting.find((item) => item.slug === sort) || defaultSort;
 
-  let products = await getCollectionProducts({
+  const collectionResult = await getCollectionProducts({
     collection: params.collection,
     sortKey,
     reverse,
   });
+  let products = collectionResult.products;
 
   if (availability === "in-stock") {
     products = products.filter((p) => p.availableForSale);

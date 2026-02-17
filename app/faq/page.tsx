@@ -1,6 +1,7 @@
 import Footer from 'components/layout/footer';
 import { Breadcrumbs } from 'components/layout/breadcrumbs';
 import { Accordion } from 'components/ui/accordion';
+import { faqPageJsonLd } from 'lib/utils/seo';
 import Link from 'next/link';
 
 export const metadata = {
@@ -98,8 +99,14 @@ const faqSections = [
 ];
 
 export default function FaqPage() {
+  const allFaqItems = faqSections.flatMap((s) => s.items);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(allFaqItems)) }}
+      />
       {/* Hero compact */}
       <section className="relative flex min-h-[40vh] items-center overflow-hidden bg-dark-900">
         <div className="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900" />

@@ -14,6 +14,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { createCartAndSetCookie, redirectToCheckout } from "./actions";
 import { useCart } from "./cart-context";
+import { CartNoteInput } from "./cart-note";
 import { DeleteItemButton } from "./delete-item-button";
 import { EditItemQuantityButton } from "./edit-item-quantity-button";
 import OpenCart from "./open-cart";
@@ -245,7 +246,8 @@ export default function CartModal({
 
                   {/* Footer — fixed at bottom */}
                   <div className="shrink-0 border-t border-neutral-200 pt-4">
-                    <div className="mb-1 flex items-center justify-between">
+                    <CartNoteInput initialNote={cart.note} />
+                    <div className="mb-1 mt-3 flex items-center justify-between">
                       <p className="text-base font-bold uppercase">Sous-total :</p>
                       <Price
                         className="text-base font-bold"

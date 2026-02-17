@@ -1,7 +1,11 @@
 import { AddToCart } from "components/cart/add-to-cart";
 import Price from "components/price";
 import { Badge } from "components/ui/badge";
+import { strings } from "lib/constants/strings.fr";
 import { Product } from "lib/shopify/types";
+import Link from "next/link";
+import { DeliveryBlock } from "./delivery-block";
+import { StockBadge } from "./stock-badge";
 import { VariantSelector } from "./variant-selector";
 import { ProductTabs } from "./product-tabs";
 
@@ -30,10 +34,12 @@ export function ProductDescription({ product }: { product: Product }) {
           <Badge variant={product.availableForSale ? "success" : "danger"}>
             {product.availableForSale ? "En stock" : "Indisponible"}
           </Badge>
+          <StockBadge variants={product.variants} />
         </div>
       </div>
       <VariantSelector options={product.options} variants={product.variants} />
       <AddToCart product={product} />
+      <DeliveryBlock />
       <div className="mt-8">
         <ProductTabs
           descriptionHtml={product.descriptionHtml}

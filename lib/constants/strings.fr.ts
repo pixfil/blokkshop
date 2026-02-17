@@ -80,6 +80,21 @@ export const strings = {
   searchCategories: "Catégories",
   searchLoading: "Recherche en cours...",
 
+  // Stock
+  stockLow: (qty: number) => `Plus que ${qty} en stock !`,
+  stockLimited: "Stock limité",
+
+  // Delivery block
+  deliveryTitle: "Livraison & Garanties",
+  deliveryStandard: "Livraison estimée : 3-5 jours ouvrables",
+  deliveryExpress: "Express 24-48h disponible",
+  deliveryCertified: "Certifié CE - Normes européennes",
+  deliveryDetails: "Détails livraison",
+
+  // Cart notes
+  cartNoteAdd: "Ajouter une note",
+  cartNotePlaceholder: "Instructions spéciales, remarques...",
+
   // Accessibility
   previousImage: "Image précédente",
   nextImage: "Image suivante",

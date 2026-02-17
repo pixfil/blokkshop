@@ -22,6 +22,20 @@ export function ProductBadges({ product }: { product: Product }) {
     badges.push({ label: "Best-seller", variant: "success" });
   }
 
+  // Show "Stock limité" if any variant has low quantity (1-5)
+  if (
+    product.availableForSale &&
+    product.variants.some(
+      (v) =>
+        v.quantityAvailable !== undefined &&
+        v.quantityAvailable !== null &&
+        v.quantityAvailable > 0 &&
+        v.quantityAvailable <= 5,
+    )
+  ) {
+    badges.push({ label: "Stock limité", variant: "warning" });
+  }
+
   if (badges.length === 0) return null;
 
   return (

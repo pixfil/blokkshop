@@ -6,15 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { searchProducts } from "lib/actions/search";
+import { searchPredictive, type PredictiveSearchResults } from "lib/actions/search";
 import { strings } from "lib/constants/strings.fr";
-
-type SearchResult = {
-  handle: string;
-  title: string;
-  featuredImage: { url: string; altText: string; width: number; height: number };
-  price: { amount: string; currencyCode: string };
-};
 
 const POPULAR_TAGS = [
   { label: "Rigging", href: "/catalogue/rigging" },
@@ -27,19 +20,30 @@ const POPULAR_TAGS = [
   { label: "Moteurs", href: "/catalogue?q=moteurs" },
 ];
 
+const EMPTY_RESULTS: PredictiveSearchResults = {
+  products: [],
+  collections: [],
+  articles: [],
+};
+
 export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<PredictiveSearchResults>(EMPTY_RESULTS);
   const [hasSearched, setHasSearched] = useState(false);
   const [isPending, startTransition] = useTransition();
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
+  const hasResults =
+    results.products.length > 0 ||
+    results.collections.length > 0 ||
+    results.articles.length > 0;
+
   const close = useCallback(() => {
     setIsOpen(false);
     setQuery("");
-    setResults([]);
+    setResults(EMPTY_RESULTS);
     setHasSearched(false);
   }, []);
 
@@ -68,14 +72,14 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
   // Debounced search
   useEffect(() => {
     if (query.length < 2) {
-      setResults([]);
+      setResults(EMPTY_RESULTS);
       setHasSearched(false);
       return;
     }
 
     const timer = setTimeout(() => {
       startTransition(async () => {
-        const data = await searchProducts(query);
+        const data = await searchPredictive(query);
         setResults(data);
         setHasSearched(true);
       });
@@ -157,7 +161,7 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                         {strings.searchLoading}
                       </span>
                     </div>
-                  ) : hasSearched && results.length === 0 ? (
+                  ) : hasSearched && !hasResults ? (
                     /* No results */
                     <div className="py-8">
                       <p className="text-center text-dark-400">
@@ -167,43 +171,106 @@ export function SearchOverlay({ isSolid = true }: { isSolid?: boolean }) {
                         <PopularTags onNavigate={navigateAndClose} />
                       </div>
                     </div>
-                  ) : results.length > 0 ? (
-                    /* Results list */
-                    <div className="space-y-1">
-                      {results.map((product) => (
-                        <button
-                          key={product.handle}
-                          onClick={() =>
-                            navigateAndClose(`/product/${product.handle}`)
-                          }
-                          className="flex w-full items-center gap-4 rounded-lg px-3 py-3 text-left transition-colors hover:bg-dark-800 cursor-pointer"
-                        >
-                          {product.featuredImage?.url ? (
-                            <Image
-                              src={product.featuredImage.url}
-                              alt={product.featuredImage.altText || product.title}
-                              width={48}
-                              height={48}
-                              className="h-12 w-12 rounded object-cover bg-dark-700"
-                            />
-                          ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded bg-dark-700">
-                              <MagnifyingGlassIcon className="h-5 text-dark-500" />
-                            </div>
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <p className="truncate text-sm font-medium text-white">
-                              {product.title}
-                            </p>
-                            <Price
-                              amount={product.price.amount}
-                              currencyCode={product.price.currencyCode}
-                              className="text-sm text-yellow-electric"
-                              currencyCodeClassName="text-xs text-dark-400"
-                            />
+                  ) : hasResults ? (
+                    <div className="space-y-6">
+                      {/* Products */}
+                      {results.products.length > 0 && (
+                        <div>
+                          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark-400">
+                            Produits
+                          </p>
+                          <div className="space-y-1">
+                            {results.products.map((product) => (
+                              <button
+                                key={product.handle}
+                                onClick={() =>
+                                  navigateAndClose(`/product/${product.handle}`)
+                                }
+                                className="flex w-full items-center gap-4 rounded-lg px-3 py-3 text-left transition-colors hover:bg-dark-800 cursor-pointer"
+                              >
+                                {product.featuredImage?.url ? (
+                                  <Image
+                                    src={product.featuredImage.url}
+                                    alt={product.featuredImage.altText || product.title}
+                                    width={48}
+                                    height={48}
+                                    className="h-12 w-12 rounded object-cover bg-dark-700"
+                                  />
+                                ) : (
+                                  <div className="flex h-12 w-12 items-center justify-center rounded bg-dark-700">
+                                    <MagnifyingGlassIcon className="h-5 text-dark-500" />
+                                  </div>
+                                )}
+                                <div className="flex-1 min-w-0">
+                                  <p className="truncate text-sm font-medium text-white">
+                                    {product.title}
+                                  </p>
+                                  <Price
+                                    amount={product.price.amount}
+                                    currencyCode={product.price.currencyCode}
+                                    className="text-sm text-yellow-electric"
+                                    currencyCodeClassName="text-xs text-dark-400"
+                                  />
+                                </div>
+                              </button>
+                            ))}
                           </div>
-                        </button>
-                      ))}
+                        </div>
+                      )}
+
+                      {/* Collections */}
+                      {results.collections.length > 0 && (
+                        <div>
+                          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark-400">
+                            {strings.searchCategories}
+                          </p>
+                          <div className="space-y-1">
+                            {results.collections.map((collection) => (
+                              <button
+                                key={collection.handle}
+                                onClick={() =>
+                                  navigateAndClose(`/catalogue/${collection.handle}`)
+                                }
+                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-dark-800 cursor-pointer"
+                              >
+                                <div className="flex h-8 w-8 items-center justify-center rounded bg-dark-700">
+                                  <span className="text-xs text-dark-400">#</span>
+                                </div>
+                                <span className="text-sm font-medium text-white">
+                                  {collection.title}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Articles */}
+                      {results.articles.length > 0 && (
+                        <div>
+                          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark-400">
+                            Articles
+                          </p>
+                          <div className="space-y-1">
+                            {results.articles.map((article) => (
+                              <button
+                                key={article.handle}
+                                onClick={() =>
+                                  navigateAndClose(`/blog/${article.handle}`)
+                                }
+                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-dark-800 cursor-pointer"
+                              >
+                                <div className="flex h-8 w-8 items-center justify-center rounded bg-dark-700">
+                                  <span className="text-xs text-dark-400">B</span>
+                                </div>
+                                <span className="text-sm font-medium text-white">
+                                  {article.title}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : null}
 

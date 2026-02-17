@@ -5,22 +5,69 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import Form from "next/form";
+import clsx from "clsx";
 
-import { Bars3Icon, XMarkIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { Menu } from "lib/shopify/types";
+import {
+  Bars3Icon,
+  XMarkIcon,
+  MagnifyingGlassIcon,
+  ChevronRightIcon,
+} from "@heroicons/react/24/outline";
+import type { Collection, Menu } from "lib/shopify/types";
+
+const TABS = [
+  { id: "menu", label: "Menu" },
+  { id: "produits", label: "Produits" },
+] as const;
+
+type Tab = (typeof TABS)[number]["id"];
+
+// Mirror of desktop NAV_LINKS
+const NAV_SECTIONS = [
+  {
+    title: "Shop",
+    links: [{ title: "Tout le catalogue", path: "/catalogue" }],
+  },
+  {
+    title: "Notre Histoire",
+    links: [
+      { title: "À propos", path: "/about" },
+      { title: "Presse", path: "/#presse" },
+      { title: "Contact", path: "/contact" },
+    ],
+  },
+  {
+    title: "Aide & Info",
+    links: [
+      { title: "Livraison", path: "/livraison" },
+      { title: "FAQ", path: "/faq" },
+      { title: "Certifications", path: "/certifications" },
+    ],
+  },
+  {
+    title: "Les Actus",
+    links: [{ title: "Blog", path: "/blog" }],
+  },
+];
 
 export default function MobileMenu({
   menu,
+  collections,
   isSolid = true,
 }: {
   menu: Menu[];
+  collections: Collection[];
   isSolid?: boolean;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>("menu");
   const openMobileMenu = () => setIsOpen(true);
   const closeMobileMenu = () => setIsOpen(false);
+
+  // Filter out "Tous" empty-handle collection
+  const filteredCollections = collections.filter((c) => c.handle !== "");
 
   useEffect(() => {
     const handleResize = () => {
@@ -71,8 +118,9 @@ export default function MobileMenu({
             leaveFrom="translate-x-0"
             leaveTo="translate-x-[-100%]"
           >
-            <Dialog.Panel className="fixed bottom-0 left-0 right-0 top-0 flex h-full w-full flex-col bg-dark-900 pb-6">
-              <div className="p-4">
+            <Dialog.Panel className="fixed bottom-0 left-0 right-0 top-0 flex h-full w-full flex-col bg-dark-900">
+              {/* Header: close + search */}
+              <div className="shrink-0 p-4 pb-0">
                 <button
                   className="mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-dark-700 text-white transition-colors"
                   onClick={closeMobileMenu}
@@ -100,47 +148,125 @@ export default function MobileMenu({
                     </div>
                   </Form>
                 </div>
-                {menu.length ? (
-                  <ul className="flex w-full flex-col">
-                    {menu.map((item: Menu) => (
-                      <li
-                        className="py-2 text-xl text-white transition-colors hover:text-yellow-electric"
-                        key={item.title}
-                      >
-                        <Link
-                          href={item.path}
-                          prefetch={true}
-                          onClick={closeMobileMenu}
-                        >
-                          {item.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {/* Info pages */}
-                <div className="mt-6 border-t border-dark-700 pt-6">
-                  <p className="mb-3 font-mono text-xs uppercase tracking-widest text-dark-400">
-                    Informations
-                  </p>
-                  <ul className="flex w-full flex-col">
-                    {[
-                      { title: "À propos", path: "/about" },
-                      { title: "Livraison & Retours", path: "/livraison" },
-                      { title: "FAQ", path: "/faq" },
-                      { title: "Certifications", path: "/certifications" },
-                    ].map((item) => (
-                      <li
-                        className="py-2 text-lg text-dark-300 transition-colors hover:text-yellow-electric"
-                        key={item.path}
-                      >
-                        <Link href={item.path} onClick={closeMobileMenu}>
-                          {item.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+
+                {/* Tabs */}
+                <div className="flex border-b border-dark-700">
+                  {TABS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={clsx(
+                        "flex-1 cursor-pointer py-3 text-center text-sm font-bold uppercase tracking-wider transition-colors",
+                        activeTab === tab.id
+                          ? "border-b-2 border-yellow-electric text-yellow-electric"
+                          : "text-dark-400 hover:text-white",
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
+              </div>
+
+              {/* Scrollable content */}
+              <div className="flex-1 overflow-y-auto p-4">
+                {activeTab === "menu" ? (
+                  /* ===== TAB MENU ===== */
+                  <div className="space-y-6">
+                    {NAV_SECTIONS.map((section) => (
+                      <div key={section.title}>
+                        <p className="mb-2 font-mono text-xs uppercase tracking-widest text-dark-500">
+                          {section.title}
+                        </p>
+                        <ul>
+                          {section.links.map((link) => (
+                            <li key={link.path}>
+                              <Link
+                                href={link.path}
+                                prefetch={true}
+                                onClick={closeMobileMenu}
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                              >
+                                {link.title}
+                                <ChevronRightIcon className="h-4 w-4 text-dark-600" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  /* ===== TAB PRODUITS ===== */
+                  <div>
+                    {/* CTA voir tout */}
+                    <Link
+                      href="/catalogue"
+                      onClick={closeMobileMenu}
+                      className="mb-4 flex items-center justify-between rounded bg-yellow-electric px-4 py-3 font-bold uppercase tracking-wider text-dark-900 transition-colors hover:bg-yellow-400"
+                    >
+                      Tous les produits
+                      <ChevronRightIcon className="h-4 w-4" />
+                    </Link>
+
+                    {/* Collections */}
+                    {filteredCollections.length > 0 ? (
+                      <>
+                        <p className="mb-2 font-mono text-xs uppercase tracking-widest text-dark-500">
+                          Catégories
+                        </p>
+                        <ul>
+                          {filteredCollections.map((collection) => (
+                            <li key={collection.handle}>
+                              <Link
+                                href={collection.path}
+                                prefetch={true}
+                                onClick={closeMobileMenu}
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                              >
+                                {collection.title}
+                                <ChevronRightIcon className="h-4 w-4 text-dark-600" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      /* Fallback sans Shopify */
+                      <>
+                        <p className="mb-2 font-mono text-xs uppercase tracking-widest text-dark-500">
+                          Catégories
+                        </p>
+                        <ul>
+                          {[
+                            { title: "Rigging", path: "/catalogue/rigging" },
+                            { title: "Levage", path: "/catalogue/levage" },
+                            { title: "Scène", path: "/catalogue/scene" },
+                            { title: "Accessoires", path: "/catalogue/accessoires" },
+                          ].map((item) => (
+                            <li key={item.path}>
+                              <Link
+                                href={item.path}
+                                onClick={closeMobileMenu}
+                                className="flex items-center justify-between py-2.5 text-lg text-white transition-colors hover:text-yellow-electric"
+                              >
+                                {item.title}
+                                <ChevronRightIcon className="h-4 w-4 text-dark-600" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Footer */}
+              <div className="shrink-0 border-t border-dark-700 p-4">
+                <p className="text-center text-xs text-dark-500">
+                  EUR € | Français
+                </p>
               </div>
             </Dialog.Panel>
           </Transition.Child>

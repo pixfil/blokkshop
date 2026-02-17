@@ -29,6 +29,7 @@ const NAV_LINKS: NavItem[] = [
     title: "Notre Histoire",
     children: [
       { title: "À propos", path: "/about", description: "Découvrez notre histoire et nos valeurs" },
+      { title: "Presse", path: "/#presse", description: "Ils parlent de nous dans les médias" },
       { title: "Contact", path: "/contact", description: "Contactez notre équipe d'experts" },
     ],
   },
@@ -197,7 +198,7 @@ export function HeaderClient({
             <CartModal isSolid={isSolid} products={products} />
             <div className="md:hidden">
               <Suspense fallback={null}>
-                <MobileMenu menu={menu} isSolid={isSolid} />
+                <MobileMenu menu={menu} collections={collections} isSolid={isSolid} />
               </Suspense>
             </div>
           </div>

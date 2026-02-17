@@ -5,8 +5,10 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import Prose from "components/prose";
 import { Accordion } from "components/ui/accordion";
+import { getChartForProduct } from "lib/constants/load-charts";
 import type { Metafield } from "lib/shopify/types";
 import { useState } from "react";
+import { LoadChartModal } from "./load-chart-modal";
 import { ProductSpecsTable } from "./product-specs-table";
 import { SideDrawer } from "./side-drawer";
 
@@ -100,6 +102,9 @@ export function ProductTabs({
   const [faqOpen, setFaqOpen] = useState(false);
   const [livraisonOpen, setLivraisonOpen] = useState(false);
 
+  const hasCmu = metafields.some((m) => m.key === 'cmu');
+  const loadChart = hasCmu ? getChartForProduct(metafields) : null;
+
   const tabs = [
     { name: "Description", id: "description" },
     { name: "Spécifications", id: "specifications" },
@@ -140,7 +145,14 @@ export function ProductTabs({
           {/* Spécifications */}
           <Tab.Panel>
             {metafields.length > 0 ? (
-              <ProductSpecsTable metafields={metafields} />
+              <>
+                <ProductSpecsTable metafields={metafields} />
+                {loadChart && (
+                  <div className="mt-4">
+                    <LoadChartModal chart={loadChart} />
+                  </div>
+                )}
+              </>
             ) : (
               <p className="text-sm text-dark-400">
                 Aucune spécification technique disponible.

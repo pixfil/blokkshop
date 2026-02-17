@@ -5,12 +5,12 @@ export async function FeaturedProducts() {
   // Try "featured" collection first, fallback to all products
   let products = await getCollectionProducts({
     collection: "featured",
-  }).catch(() => []);
+  }).then((r) => r.products).catch(() => [] as Awaited<ReturnType<typeof getCollectionProducts>>["products"]);
 
   if (!products.length) {
     products = await getCollectionProducts({
       collection: "tops",
-    }).catch(() => []);
+    }).then((r) => r.products).catch(() => []);
   }
 
   if (!products.length) return null;

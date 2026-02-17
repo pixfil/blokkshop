@@ -14,6 +14,7 @@ import { cookies, headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addToCartMutation,
+  cartNoteUpdateMutation,
   createCartMutation,
   editCartItemsMutation,
   removeFromCartMutation,
@@ -31,6 +32,7 @@ import {
   getProductRecommendationsQuery,
   getProductsQuery,
 } from "./queries/product";
+import { predictiveSearchQuery } from "./queries/search";
 import {
   getBlogArticlesQuery,
   getBlogArticleQuery,
@@ -46,6 +48,7 @@ import {
   Product,
   ShopifyAddToCartOperation,
   ShopifyCart,
+  ShopifyCartNoteUpdateOperation,
   ShopifyCartOperation,
   ShopifyCollection,
   ShopifyCollectionOperation,
@@ -62,8 +65,10 @@ import {
   ShopifyRemoveFromCartOperation,
   ShopifyUpdateCartOperation,
   Article,
+  PredictiveSearchResult,
   ShopifyBlogArticlesOperation,
   ShopifyBlogArticleOperation,
+  ShopifyPredictiveSearchOperation,
 } from "./types";
 
 const domain = process.env.SHOPIFY_STORE_DOMAIN
@@ -201,12 +206,13 @@ const reshapeProduct = (
     return undefined;
   }
 
-  const { images, variants, metafields, ...rest } = product;
+  const { images, variants, metafields, media, ...rest } = product;
 
   return {
     ...rest,
     images: reshapeImages(images, product.title),
     variants: removeEdgesAndNodes(variants),
+    media: media ? removeEdgesAndNodes(media) : [],
     metafields: (metafields || []).filter(
       (mf): mf is NonNullable<typeof mf> => mf !== null,
     ),
@@ -279,6 +285,18 @@ export async function updateCart(
   return reshapeCart(res.body.data.cartLinesUpdate.cart);
 }
 
+export async function updateCartNote(note: string): Promise<Cart> {
+  const cartId = (await cookies()).get("cartId")?.value!;
+  const res = await shopifyFetch<ShopifyCartNoteUpdateOperation>({
+    query: cartNoteUpdateMutation,
+    variables: {
+      cartId,
+      note,
+    },
+  });
+  return reshapeCart(res.body.data.cartNoteUpdate.cart);
+}
+
 export async function getCart(): Promise<Cart | undefined> {
   "use cache: private";
   cacheTag(TAGS.cart);
@@ -329,11 +347,13 @@ export async function getCollectionProducts({
   collection,
   reverse,
   sortKey,
+  filters,
 }: {
   collection: string;
   reverse?: boolean;
   sortKey?: string;
-}): Promise<Product[]> {
+  filters?: Record<string, unknown>[];
+}): Promise<{ products: Product[]; filters?: import("./types").ShopifyFilter[] }> {
   "use cache";
   cacheTag(TAGS.collections, TAGS.products);
   cacheLife("days");
@@ -342,7 +362,7 @@ export async function getCollectionProducts({
     console.log(
       `Skipping getCollectionProducts for '${collection}' - Shopify not configured`
     );
-    return [];
+    return { products: [] };
   }
 
   const res = await shopifyFetch<ShopifyCollectionProductsOperation>({
@@ -351,17 +371,21 @@ export async function getCollectionProducts({
       handle: collection,
       reverse,
       sortKey: sortKey === "CREATED_AT" ? "CREATED" : sortKey,
+      ...(filters && filters.length > 0 ? { filters } : {}),
     },
   });
 
   if (!res.body.data.collection) {
     console.log(`No collection found for \`${collection}\``);
-    return [];
+    return { products: [] };
   }
 
-  return reshapeProducts(
-    removeEdgesAndNodes(res.body.data.collection.products)
-  );
+  return {
+    products: reshapeProducts(
+      removeEdgesAndNodes(res.body.data.collection.products)
+    ),
+    filters: res.body.data.collection.products.filters,
+  };
 }
 
 export async function getCollections(): Promise<Collection[]> {
@@ -553,6 +577,26 @@ export async function getProducts({
   });
 
   return reshapeProducts(removeEdgesAndNodes(res.body.data.products));
+}
+
+export async function predictiveSearch(
+  query: string,
+  limit: number = 5,
+): Promise<PredictiveSearchResult> {
+  if (!endpoint) {
+    return { products: [], collections: [], articles: [] };
+  }
+
+  const res = await shopifyFetch<ShopifyPredictiveSearchOperation>({
+    query: predictiveSearchQuery,
+    variables: {
+      query,
+      limit,
+      types: ["PRODUCT", "COLLECTION", "ARTICLE"],
+    },
+  });
+
+  return res.body.data.predictiveSearch;
 }
 
 export async function getBlogArticles(

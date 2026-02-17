@@ -1,10 +1,12 @@
 import { CartProvider } from "components/cart/cart-context";
+import { PromoPopup } from "components/home/promo-popup";
 import { Navbar } from "components/layout/navbar";
 import { HeaderSpacer } from "components/layout/header/header-spacer";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { getCart } from "lib/shopify";
 import { ReactNode, Suspense } from "react";
 import { Toaster } from "sonner";
+import { organizationJsonLd, websiteJsonLd } from "lib/utils/seo";
 import "./globals.css";
 import { baseUrl } from "lib/utils";
 
@@ -55,6 +57,12 @@ export default async function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-neutral-50 text-black selection:bg-yellow-electric/30">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organizationJsonLd(), websiteJsonLd()]),
+          }}
+        />
         <CartProvider cartPromise={cart}>
           <Navbar />
           <Suspense>
@@ -63,6 +71,7 @@ export default async function RootLayout({
           <main>
             {children}
             <Toaster position="top-right" closeButton={false} />
+            <PromoPopup />
           </main>
         </CartProvider>
       </body>

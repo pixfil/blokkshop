@@ -1,0 +1,57 @@
+// Map color names (FR + EN) to hex values for variant swatches
+export const COLOR_MAP: Record<string, string> = {
+  // French
+  noir: '#000000',
+  blanc: '#FFFFFF',
+  rouge: '#DC2626',
+  bleu: '#2563EB',
+  vert: '#16A34A',
+  jaune: '#EAB308',
+  orange: '#EA580C',
+  gris: '#6B7280',
+  rose: '#EC4899',
+  violet: '#7C3AED',
+  marron: '#92400E',
+  beige: '#D4B896',
+  argent: '#C0C0C0',
+  or: '#D4AF37',
+  doré: '#D4AF37',
+  'galvanisé': '#A8B8C8',
+  inox: '#C8CDD0',
+  acier: '#71797E',
+  cuivre: '#B87333',
+  laiton: '#B5A642',
+  bronze: '#CD7F32',
+  naturel: '#D2B48C',
+  kaki: '#6B8E23',
+  marine: '#1B3A5C',
+  bordeaux: '#722F37',
+  turquoise: '#40E0D0',
+  corail: '#FF7F50',
+  saumon: '#FA8072',
+
+  // English
+  black: '#000000',
+  white: '#FFFFFF',
+  red: '#DC2626',
+  blue: '#2563EB',
+  green: '#16A34A',
+  yellow: '#EAB308',
+  grey: '#6B7280',
+  gray: '#6B7280',
+  pink: '#EC4899',
+  purple: '#7C3AED',
+  brown: '#92400E',
+  silver: '#C0C0C0',
+  gold: '#D4AF37',
+  galvanized: '#A8B8C8',
+  stainless: '#C8CDD0',
+  steel: '#71797E',
+  copper: '#B87333',
+  brass: '#B5A642',
+  navy: '#1B3A5C',
+};
+
+export function getColorHex(colorName: string): string | undefined {
+  return COLOR_MAP[colorName.toLowerCase().trim()];
+}

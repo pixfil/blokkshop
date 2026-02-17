@@ -7,6 +7,7 @@ import { ShareButtons } from "components/blog/share-buttons";
 import { ArticleCard } from "components/blog/article-card";
 import { getBlogArticle, getBlogArticles } from "lib/shopify";
 import { strings } from "lib/constants/strings.fr";
+import { blogPostingJsonLd } from "lib/utils/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -50,6 +51,20 @@ export default async function BlogArticlePage(props: {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            blogPostingJsonLd({
+              title: article.title,
+              description: article.seo?.description || article.excerpt || '',
+              image: article.image?.url,
+              datePublished: article.publishedAt,
+              url: articleUrl,
+            }),
+          ),
+        }}
+      />
       {/* Hero article */}
       <section className="relative flex min-h-[45vh] items-end overflow-hidden bg-dark-900">
         {article.image ? (

@@ -104,6 +104,7 @@ export default async function ProductPage(props: {
                   src: image.url,
                   altText: image.altText,
                 }))}
+                media={product.media}
               />
             </Suspense>
           </div>
