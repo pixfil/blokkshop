@@ -1,7 +1,7 @@
 export default {
   experimental: {
     ppr: true,
-    inlineCss: true,
+    inlineCss: false,
     useCache: true,
   },
   redirects: async () => [
