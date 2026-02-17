@@ -56,7 +56,7 @@ export default async function RootLayout({
       lang="fr"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-neutral-50 text-black selection:bg-yellow-electric/30">
+      <body className="font-sans antialiased bg-neutral-50 text-black selection:bg-yellow-electric/30">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
